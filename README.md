@@ -1,4 +1,7 @@
 # 给 AI 初学者的 AI 系统真实部署与应用指南
+
+**简体中文** · [English](README.en.md) | [阅读第一阶段](01_给AI初学者的信息收集指南/信息收集指南.md) · [Stage 1 in English](information-gathering.en.md)
+
 > **Personal FDE Playbook：从“只会对话”到“亲手部署一套能干活的 AI 系统”**
 
 ## 👋 为什么建这个仓库？
