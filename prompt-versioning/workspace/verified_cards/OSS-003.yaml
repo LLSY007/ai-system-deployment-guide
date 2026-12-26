@@ -1,0 +1,12 @@
+- evidence_id: OSS-003
+  scout_role: oss_spec_scout
+  title: Promptfoo (promptfoo/promptfoo)
+  primary_url: https://github.com/promptfoo/promptfoo
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 基于声明式 promptfooconfig.yaml 的本地/CI 评测与红队框架，100% 本地运行并自带响应缓存（~/.cache/promptfoo），支持确定性断言、ROUGE 与 llm-rubric 混合门禁。官方 GitHub Action（promptfoo-action@v1）监听 prompts/** 变更并在 PR 自动输出前后对比评审评论，同时提供红队攻击与代码扫描插件。
+  verified_limitation: 核心聚焦评测与红队而非提示词声明式文件规范；2026 年 3 月并入 OpenAI（README 明确声明 Promptfoo is now part of OpenAI，虽仍为 MIT 开源，但客观引入上游商业路线图与开源治理耦合风险，且部分企业报表格式限 Enterprise）。
+  so_what_verdict: ADAPT
+  design_implication: 复用其声明式 YAML 评测矩阵、本地响应缓存与 PR Diff 评论门禁体验，但坚持厂商中立定位并设计可插拔 Runner 接口，允许用户零锁定切换原生轻量执行器或固定版本 Promptfoo。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 github.com/promptfoo/promptfoo（HTTP 200），28.8k stars、11,422 commits、最新发布 0.128.0（2026-12）、最新提交 3a8279e、MIT 协议，README 原文确认并入 OpenAI；同步抓取 promptfoo-action@v1 文档（2026-12-25 更新）。

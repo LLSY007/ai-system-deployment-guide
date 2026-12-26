@@ -1,0 +1,12 @@
+- evidence_id: GRY-001
+  scout_role: grey_lit_scout
+  title: Effective Context Engineering for AI Agents & Building Effective Agents (Anthropic Engineering, 2024–2025)
+  primary_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 从「提示词工程」升级为「上下文工程」：指出所有模型均受限于有限注意力预算并存在 Context Rot（上下文腐化），倡导寻找「最小高信号 Token 集合」；系统提示词应处于「恰当高度（Goldilocks zone）」（既不硬编码脆弱 if-else，也不过度空泛），用清晰 XML/Markdown 分区；同时指出工具定义（ACI）与系统提示词同等重要，应采用简洁可组合模式而非黑盒重型框架。
+  verified_limitation: 以 Anthropic 内部实践（如 Claude Code）与架构启发式总结为主，未公开定量的 Token 长度-衰减消融曲线；前作 Building Effective Agents 页首已标注自 2024 年 12 月后工具生态发生变化。
+  so_what_verdict: ADOPT
+  design_implication: 文件规范须将工具定义（Tool Schema/描述）与系统提示词作为同等一等版本资产纳管并纳入 Git Diff；在 CLI Linter 中增加 Token 预算上限告警与结构分区校验，防范提示词持续膨胀引发 Context Rot。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 anthropic.com/research/effective-context-engineering-for-ai-agents（HTTP 200，2025-09-29 发布）及伴生篇 anthropic.com/research/building-effective-agents（HTTP 200，2024-12-19 发布），核对 Context Rot、Goldilocks zone 与 Poka-yoke tools 原文。

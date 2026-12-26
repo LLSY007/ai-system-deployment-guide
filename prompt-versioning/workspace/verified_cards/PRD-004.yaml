@@ -1,0 +1,12 @@
+- evidence_id: PRD-004
+  scout_role: product_scout
+  title: Latitude (latitude-dev/latitude-llm & PromptL)
+  primary_url: https://github.com/latitude-dev/latitude-llm
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: '2026 年完成两大剧变：通过 PR #3217 从 LGPL-3.0 切换至 MIT 协议，并通过 PR #2432 执行「Latitude v2 完整平台重写」，从原本以自定义 PromptL 模板语言为核心的提示词工作室，转型为基于 OpenTelemetry 的「自愈型 AI Agent 可观测性平台」（捕获 Trace → 信号识别 → 派发 Claude Code/Cursor 修复 → 回归验证）。'
+  verified_limitation: 自托管栈重（TS/Python/Rust 多语言 + ClickHouse + Postgres/Aurora + Docker Compose/Helm）；独立出来的 PromptL（latitude-dev/promptl 仅 105 stars，且曾曝安全公告 GHSA-w66j-r3gv-h3rv）生态规模有限，V1→V2 彻底重写印证了维护自研 DSL 与重型平台的高昂包袱。
+  so_what_verdict: WARN
+  design_implication: 引以为戒：绝不发明强绑定自有平台的复杂提示词 DSL，坚持基于标准 Markdown + YAML + 通用轻量模板语法，确保脱离本工具后提示词文件依然 100% 人类可读、可移植。
+  audit_status: PASS
+  audit_notes: 'Tier-A 核验：实时抓取 github.com/latitude-dev/latitude-llm（HTTP 200，4.8k stars、5,973 commits、最新提交 aefab7c 于 2026-12，确认 PR #3217 MIT 改协议与 PR #2432 v2 重写），并核实 github.com/latitude-dev 下 promptl（105 stars，2026-10-08 更新）与安全公告 GHSA-w66j-r3gv-h3rv。'

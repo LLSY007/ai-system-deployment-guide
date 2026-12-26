@@ -1,0 +1,12 @@
+- evidence_id: GRY-006
+  scout_role: grey_lit_scout
+  title: Demystifying Evals for AI Agents (Anthropic Engineering, Jan 2026)
+  primary_url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 给出声明式 YAML 任务与三类评分器（代码/模型/人工）组合蓝图：区分能力评测（Capability）与高通过率回归门禁（Regression，成熟用例自动毕业进入回归集）；用 pass@k（至少成功 1 次）与 pass^k（连续 k 次全成功，如 0.75^3 ≈ 42%）双指标刻画非确定性可靠性；强调「只评结果不锁死工具调用路径」、隔离试运行环境，并指出必读 Transcript 排查评分器缺陷（Opus 4.5 在 CORE-Bench 修复过严判分与环境 Bug 后得分从 42% 跃升至 95%）。
+  verified_limitation: 属模型厂商一手工程指南，文中 YAML 片段为示意规范而非跨厂商统一标准协议。
+  so_what_verdict: ADOPT
+  design_implication: 直接指导 Q3 轻量 CI 评测设计：采用入库 YAML 声明任务与评分器、区分 capability 与 regression 两级测试集、CLI 报告原生输出 pass@k 与 pass^k，并强制落盘可读 Transcript 以便区分「提示词退化」与「断言过严」。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 anthropic.com/research/demystifying-evals-for-ai-agents（HTTP 200，发布日期 2026-01-09），原文核对 20–50 任务冷启动建议、pass@k vs pass^k（0.75^3 ≈ 42%）、CORE-Bench 42%→95% 案例及 YAML 评分器示例。

@@ -1,0 +1,12 @@
+- evidence_id: OSS-004
+  scout_role: oss_spec_scout
+  title: Langfuse (langfuse/langfuse)
+  primary_url: https://github.com/langfuse/langfuse
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 采用不可变提示词版本 + 环境 Label（production/staging/latest）解耦发布，将 prompt.config 与正文共置，并通过客户端 60s TTL 内存缓存 + Stale-While-Revalidate + 服务端 Redis + 静态 fallback 字符串保障线上可用性（云端未命中均值 39.3ms、p99 68.9ms）；2026 年新增 Skill Management（版本化 SKILL.md）。
+  verified_limitation: 2026 年 1 月并入 ClickHouse，现已演进至 v4；自托管 Docker Compose 需部署 7 个容器（langfuse-web、worker、ai-gateway、ClickHouse、MinIO、Redis、Postgres），压缩镜像约 980MB，最低硬件门槛 4 核 / 16 GiB RAM / 100 GiB 磁盘，且 SSO/实例管理等限商业 ee/ 许可。
+  so_what_verdict: WARN
+  design_implication: 坚决拒绝 7 容器 + ClickHouse/PG/Redis/MinIO 重型自托管底座作为提示词真源；仅吸收其「环境 Label 晋升」语义，通过轻量 Git Tag/分支或声明式环境映射文件实现零基础设施解耦与秒级 git revert 回滚。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 github.com/langfuse/langfuse（HTTP 200，39.0k stars、12,856 commits、v4.103.0、2026-12 活跃，README 确认 2026-01 加入 ClickHouse）及官方文档 docker-compose（2026-12-22 更新）与 caching（2026-08-10 更新）。

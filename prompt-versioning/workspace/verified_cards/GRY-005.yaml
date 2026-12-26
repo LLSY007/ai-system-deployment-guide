@@ -1,0 +1,12 @@
+- evidence_id: GRY-005
+  scout_role: grey_lit_scout
+  title: 'Context Engineering for AI Agents: Lessons from Building Manus (Yichao ''Peak'' Ji, Manus AI, 2025)'
+  primary_url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 总结 4 次 Agent 框架重写的一线生产数据（输入/输出 Token 比约 100:1，单任务均值约 50 次工具调用）：指出 KV-Cache 命中率是生产第一成本与延迟指标（Claude Sonnet 缓存输入 $0.30/MTok vs 未命中 $3.00/MTok，相差 10 倍）。核心工程法则：系统提示词前缀绝对稳定（严禁在开头注入秒级时间戳）、上下文追加式拼接与确定性 JSON 键序列化、通过掩码而非动态增删工具定义保缓存。
+  verified_limitation: 源自单一通用沙盒 Agent 产品经验，未提供各优化项前后的受控基准消融表。
+  so_what_verdict: ADAPT
+  design_implication: 提示词编译器与规范应强制确定性 JSON/Schema 键排序，将易变运行时变量（时间戳、Request ID）严格隔离出静态系统提示词前缀，并在 Linter 中对「前缀注入动态变量破坏 KV-Cache」给出性能预警。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus（HTTP 200，2025-07-18 发布，作者 Yichao 'Peak' Ji），核对 100:1 输入输出比、50 次工具调用及 $0.30 vs $3.00/MTok 10 倍价差原文。

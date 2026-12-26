@@ -1,0 +1,12 @@
+- evidence_id: GRY-007
+  scout_role: grey_lit_scout
+  title: Reasoning Models Guide (OpenAI API) & Extended/Adaptive Thinking Reference (Anthropic Claude Platform Docs, 2026)
+  primary_url: https://developers.openai.com/api/docs/guides/reasoning
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: '推理模型与常规模型在参数与提示范式上存在硬性冲突：OpenAI 推理模型以 developer 角色替代 system 角色，通过 reasoning.effort 控思考强度，传入 temperature/top_p 会直接触发 HTTP 400 错误，且推荐给出清晰目标与输出契约而非硬写中间 CoT，并建议预留至少 25,000 tokens 防未见正文即耗尽 max_output_tokens；Anthropic 已弃用固定 budget_tokens 的 Extended Thinking（Claude 4.7+ 传 enabled 直接返回 400）转向 Adaptive Thinking（type: adaptive + effort），且开启思考时限制 temperature/top_p/top_k 与强制 tool_choice，中途改动 budget_tokens 会直接击穿已缓存消息与系统提示词（实测缓存读取归零）。'
+  verified_limitation: 各厂商推理参数支持矩阵随模型代际快速迭代（如不同快照对 none/minimal/max effort 的接受度不同），规范层无法硬编码静态枚举，须由适配器或外部能力表动态校验。
+  so_what_verdict: ADOPT
+  design_implication: Q1 Frontmatter 必须区分 standard 与 reasoning 两类参数 Profile：推理 Profile 自动禁止/剥离 temperature 与 top_p 防 400 报错，提供跨厂商归一化的 reasoning.effort / thinking.mode 声明、逻辑指令角色按厂商映射（developer vs system），并在多轮会话中锁定思考预算以保护 KV-Cache。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 developers.openai.com/api/docs/guides/reasoning 与 platform.claude.com/docs/en/build-with-claude/extended-thinking/reference（均 HTTP 200），交叉核对 OpenAI Chat Completions Reference（developer 角色）与 Anthropic Extended Thinking 弃用公告及缓存失效实测表（1,370→0）。

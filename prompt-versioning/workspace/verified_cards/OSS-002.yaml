@@ -1,0 +1,12 @@
+- evidence_id: OSS-002
+  scout_role: oss_spec_scout
+  title: Google Dotprompt (google/dotprompt)
+  primary_url: https://github.com/google/dotprompt
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 可执行 .prompt 文件将 YAML frontmatter（模型配置与输入/输出 Schema）与 Handlebars 模板结合，隔离 input 与 @context 命名空间。独创 Picoschema（spec/picoschema.yaml）作为 JSON Schema 的精简 YAML 语法糖，极大降低人工书写与 Diff 噪音；Apache-2.0 协议，已独立于 Genkit/Firebase 提供 Python（dotpromptz）、Go、JS/TS、Rust、Java 多语言 SDK。
+  verified_limitation: '社区 Issue（如 #307）反馈 Picoschema 与标准 JSON Schema 文档边界偶有歧义；Handlebars 缺少静态类型完备检查且历史存在转义边界问题（如 #641）；同样未内置 CI 回归评测与抗偏差裁判。'
+  so_what_verdict: ADAPT
+  design_implication: 在 Q1 文件规范中采纳 Picoschema 风格的精简输入/输出 Schema 声明（编译期可无损展开为标准 JSON Schema 以保证生态互通），并严格隔离业务 input 与运行时 @context 变量命名空间。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：核实 github.com/google/dotprompt 活跃维护至 2026 年底，主分支可见 chore(release): dotprompt 1.1.3，PyPI dotpromptz 1.0.1 于 2026-11-18 发布，确认 spec/picoschema.yaml 与 DOTPROMPT_PARITY.md 多语言独立可用性。'

@@ -1,0 +1,12 @@
+- evidence_id: GRY-003
+  scout_role: grey_lit_scout
+  title: Patterns for Building LLM-based Systems & Products (Eugene Yan, 2023)
+  primary_url: https://eugeneyan.com/writing/llm-patterns/
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 系统归纳 LLM 生产七大工程模式：推行评测驱动开发（EDD）并摒弃与人类相关性差且对提示词敏感的 BLEU/ROUGE/通用 MMLU，自建任务黄金测试集并落实裁判去偏；明确警示语义相似度缓存的误命中风险（如将「碟中谍 2」错命中「碟中谍 3」缓存），主张精确结构化键缓存；主张语法/Schema 护栏前置与防御性 UX。
+  verified_limitation: 历史代差边界：发布于 2023 年 7 月，早于多轮 Agent 循环、MCP 与原生 Structured Outputs / KV 前缀缓存时代，文中提及的部分旧模型与工具（如 Falcon-40B、GPTCache）在 2026 年已过时，但 EDD 与精确缓存原则仍适用。
+  so_what_verdict: ADAPT
+  design_implication: 将黄金测试集直接版本化存储在 Git 仓库；评测执行器缓存严禁使用语义相似度缓存，必须使用「提示词内容 + 输入变量 + 锁定模型快照 ID + 采样参数」的精确内容哈希作为缓存键。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 eugeneyan.com/writing/llm-patterns/（HTTP 200，引用块标注 Jul 2023），原文核对 7 大模式、MMLU 提示词敏感性引用、裁判自偏数据及 Mission Impossible 2 vs 3 缓存反例。

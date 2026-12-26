@@ -1,0 +1,12 @@
+- evidence_id: OSS-001
+  scout_role: oss_spec_scout
+  title: Microsoft Prompty (microsoft/prompty)
+  primary_url: https://github.com/microsoft/prompty
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 单文件 .prompty 规范结合 YAML frontmatter（声明 model、provider、${env:API_KEY} 环境变量引用与 jinja2 模板配置）与角色分段 Markdown 正文（system:/user:）。2026 年 Prompty v2 已对齐 Python、TypeScript、Rust、C# 四语言运行时及跨语言一致性测试向量，并配备 .gitattributes LF 换行治理。
+  verified_limitation: 2026-06-05 披露高危安全公告 GHSA-c4gh-rv8h-q9vw：v2 预发布版因未限制 gray-matter 解析导致 ---js 可执行 frontmatter 引发任意代码执行（2.0.0-beta.3 修复为纯 YAML）；定位偏向提示词资产与调用规范，缺乏内置抗偏差 CI 回归评测体系。
+  so_what_verdict: ADAPT
+  design_implication: 借鉴单文件 Markdown + 纯 YAML frontmatter、${env:...} 零密钥硬编码引用及跨语言一致性测试向量；强制禁用任何可执行 frontmatter 解析器，规避 RCE 风险。
+  audit_status: PASS
+  audit_notes: Tier-B 核验：核实 github.com/microsoft/prompty 处于活跃维护态，PyPI 最新版本 prompty 2.1.2（2026-12-16 发布，带 Trusted Publishing 溯源），并核实官方安全公告 GHSA-c4gh-rv8h-q9vw。

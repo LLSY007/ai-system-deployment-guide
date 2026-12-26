@@ -1,0 +1,12 @@
+- evidence_id: THY-002
+  scout_role: theory_scout
+  title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al., NeurIPS 2023)
+  primary_url: https://arxiv.org/abs/2306.05685
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 强模型裁判在 MT-Bench 与 Chatbot Arena 非平局样本上与人类专家一致性超 80%（GPT-4 达 85%–87%，媲美人际一致性 81%–82%），但存在三大系统偏差：位置偏差（Table 2 换位一致率 GPT-4 仅 65.0%、GPT-3.5 为 46.2%、Claude-v1 为 23.8%）、冗长偏差（Table 3 重复列表攻击下 GPT-3.5 与 Claude-v1 失败率 91.3%）及自我偏好（GPT-4 给自身 +10%、Claude-v1 +25% 胜率）；数学题无参考答案时 CoT 裁判错 14/20，引入参考答案后降至 3/20。
+  verified_limitation: 换位判平（swap-to-tie）仅能过滤冲突样本而非根除偏差；无参考答案时在数学/硬推理与安全评测上可靠性不足。
+  so_what_verdict: WARN
+  design_implication: CI 回归门禁必须优先执行确定性断言与 Schema 校验；启用成对 LLM-as-a-Judge 时强制默认开启 A/B 与 B/A 双向换位去偏（冲突判 tie）、跨模型家族裁判（禁止同模型自评）及参考答案引导模式。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：通过一手源索引核对 arxiv.org/abs/2306.05685（NeurIPS 2023 Datasets & Benchmarks，v1: 2023-06-09，v4: 2023-12-24），原文 Table 2/3 与 PDF 摘录确认 85%/87% 一致率、位置换位一致率、+10%/+25% 自我偏好及 14/20→3/20 数学评测数据。'

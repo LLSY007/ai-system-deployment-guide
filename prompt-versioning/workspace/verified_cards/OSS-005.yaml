@@ -1,0 +1,12 @@
+- evidence_id: OSS-005
+  scout_role: oss_spec_scout
+  title: BoundaryML BAML (BoundaryML/baml)
+  primary_url: https://github.com/BoundaryML/baml/blob/canary/CHANGELOG.md
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 面向 Q1 的声明式 .baml 文件规范在 baml_src/ 中以类 TypeScript 语法共置类型定义、提示词、模型客户端重试策略与本地 test 块（支持零账号本地 baml test）；其 Rust 实现的 Schema-Aligned Parsing（SAP）无需厂商严格 JSON Mode 即可容错解析结构化输出，兼顾速度与小模型准确率。
+  verified_limitation: '公开缺陷 Issue #4790（2026-09-09，稳定版 baml-cli 0.19.0 复现）显示 SAP 解析未加引号的紧凑 JSON 数组键时会静默返回空数组而不报错；且 2026 年正向完整 VM/Profiler 编程语言扩张，学习与迁移成本高于标准 Markdown+YAML。'
+  so_what_verdict: ADAPT
+  design_implication: 借鉴其提示词与本地 test 块共置的 CLI 极速单测体验及模型无关结构化校验思想；但核心文件坚持标准 Markdown+YAML 拒绝自造编程语言，且输出解析器遇到歧义必须显式失败（fail-loud）严禁静默丢数据。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：通过一手源索引核实 BoundaryML/baml CHANGELOG.md（2026-10-27 更新）、PyPI baml-py 0.226.3、boundaryml.com（Apache-2.0，约 9.5k stars）及真实 Bug Issue #4790（2026-09-09）。'

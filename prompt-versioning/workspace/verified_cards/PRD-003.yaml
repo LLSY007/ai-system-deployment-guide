@@ -1,0 +1,12 @@
+- evidence_id: PRD-003
+  scout_role: product_scout
+  title: PromptLayer Documentation — Prompt Registry & Release Labels
+  primary_url: https://docs.promptlayer.com
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 典型 Prompt CMS 范式：提供面向非技术 PM 的可视化提示词注册表、Snippet 片段复用、Release Labels（prod/staging/v2）及按流量比例/用户分群的 Dynamic Release Labels A/B 发布，应用运行时通过 SDK（templates.get）按 Label 动态拉取提示词。
+  verified_limitation: 提示词脱离代码库托管引发三大结构性风险：线上运行时新增外部 CMS API 可用性依赖；UI 修改变量名或输出 Schema 易与业务代码脱节导致 Schema 漂移；绕过 Git PR 审查、git blame 与代码+提示词原子回滚。
+  so_what_verdict: WARN
+  design_implication: 将其作为「CMS-First 反模式」对照组写入综述，坚持提示词与业务代码同仓提交（原子变更、PR 联审、零运行时外部 API 依赖），从根源杜绝模板变量与代码 Schema 漂移。
+  audit_status: PASS
+  audit_notes: 'Tier-A 核验：实时抓取 docs.promptlayer.com 与 features/prompt-registry/release-labels（HTTP 200），核实 Prompt Registry、Release Labels、Dynamic Release Labels 及 SDK templates.get(''my_template'', {''label'': ''prod''}) 运行时拉取机制。'

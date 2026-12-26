@@ -1,0 +1,12 @@
+- evidence_id: PRD-001
+  scout_role: product_scout
+  title: Braintrust Documentation & Pricing (Braintrust Data, Inc.)
+  primary_url: https://www.braintrust.dev/docs
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 构建基于专有 Brainstore 数据库与 BTQL 查询语言的评测驱动开发（EDD）闭环（Traces → Patterns → Datasets/Scorers → Experiments → Online Scoring），并推出 Loop 智能体自动分析日志生成用例；其 GitHub Action 可在 PR 聚合基准与候选 0–1 分数对比、支持多次采样防非确定性抖动及失败阻断合并。
+  verified_limitation: 深度商业锁定：Starter（$0）仅 14 天留存，Pro 跃升至 $249/月（30 天留存），自托管/本地部署与 S3 数据导出均仅限 Enterprise 定制版；且即使自带模型 API Key，使用 Loop 与 Patterns 仍消耗 Braintrust 商业额度。
+  so_what_verdict: WARN
+  design_implication: 吸收其 PR 回归对比报告与多次重复采样方差展示的交互范式，但在产品生态位上明确反制 $249+/月 SaaS 锁定与专有存储，保证所有评测数据、分数基线与历史记录 100% 留在用户 Git 仓库中。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 braintrust.dev/docs 与 braintrust.dev/pricing（HTTP 200，©2026）及 2026-09-08 GitHub Actions 指南，核实 Brainstore/BTQL/Loop 架构、$0/$249/Enterprise 阶梯与 Enterprise 专属自托管边界。

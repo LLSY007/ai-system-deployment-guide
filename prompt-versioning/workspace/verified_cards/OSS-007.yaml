@@ -1,0 +1,12 @@
+- evidence_id: OSS-007
+  scout_role: oss_spec_scout
+  title: OWASP GenAI LLM Top 10 (2026 Edition & LLM01/LLM07 Risk Specifications)
+  primary_url: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: OWASP 于 2026-08-03 发布 LLM Top 10 2026 版（映射 NIST、MITRE ATLAS、CWE 与 Agentic Top 10）。其核心风险规范明确：LLM01（Prompt Injection）要求显式分隔未信任外部输入、严格校验预期输出格式并对高风险工具调用实施最小权限与人工审批；LLM07（System Prompt Leakage）明确禁止在系统提示词中硬编码 API 密钥、数据库名或内部权限结构，且不得仅依赖系统提示词做硬性安全控制，必须部署独立于 LLM 之外的确定性护栏。
+  verified_limitation: 属行业通用安全风险基准与缓解清单，不直接提供开箱即用的 CI 自动化断言脚本或跨框架配置语法。
+  so_what_verdict: ADOPT
+  design_implication: 在 Q3 L1 门禁内建最小安全断言集：静态正则/高熵扫描拦截提示词内硬编码密钥与内网结构（LLM07）、系统提示词泄露金丝雀检测（LLM07），以及小规模直接/间接提示注入冒烟回归用例（LLM01）。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 genai.owasp.org/resource/owasp-genai-llm-top-10-2026/（HTTP 200，2026-08-03 发布），并交叉核实 genai.owasp.org/llmrisk/llm01-prompt-injection/ 与 llm072025-system-prompt-leakage/ 原文缓解条款。

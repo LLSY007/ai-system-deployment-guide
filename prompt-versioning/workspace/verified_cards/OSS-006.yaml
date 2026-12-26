@@ -1,0 +1,12 @@
+- evidence_id: OSS-006
+  scout_role: oss_spec_scout
+  title: Pydantic Evals (pydantic/pydantic-ai — pydantic_evals)
+  primary_url: https://github.com/pydantic/pydantic-ai/blob/main/agent_docs/evals.md
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: '零数据库/零后端的轻量评测框架，统一离线 CI（Dataset.evaluate）与在线评测的 Evaluator 抽象；强制数据集 YAML/JSON 双向无损序列化契约（to_file/from_file 与 test_spec_conformance.py），并在 PR #2808 中明确移除数据集 YAML 内的任意 Python 代码执行（强制 yaml.safe_load），仅将 OTel（gen_ai.evaluation.*）作为可选扩展。'
+  verified_limitation: 与 Python 及 pydantic-ai-slim 版本强绑定，Span 约定偏向 PydanticAI 生态，非跨语言通用规范。
+  so_what_verdict: ADOPT
+  design_implication: 将「安全优先的纯声明式评测数据集（严禁 YAML 内联执行代码、强制 safe_load 与 Schema 往返一致性校验）」以及「离线零依赖 + 可选标准 OTel 指标导出」确立为本产品 Q3 核心工程规范。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：通过一手源索引核实 github.com/pydantic/pydantic-ai/blob/main/agent_docs/evals.md 原文，确认 #2808 移除 YAML 内联代码执行、yaml.safe_load、test_spec_conformance.py 及可选 OTel gen_ai.evaluation.* 机制。'
