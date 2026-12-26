@@ -1,0 +1,12 @@
+- evidence_id: GRY-008
+  scout_role: grey_lit_scout
+  title: GitHub Models .prompt.yml & gh-models CLI (GitHub Official Changelog & Repository, 2025–2026)
+  primary_url: https://github.com/github/gh-models
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: GitHub 官方通过仓库原生 .prompt.yml 文件与内置 Web 提示词编辑器确立了 Git-SSOT 跨职能协作范式（自然语言编辑 + Pull Request 评审）；配套开源 CLI（gh models eval --json）支持在本地与 GitHub Actions 中自动运行字符串匹配、相似度、流畅度/连贯性与自定义 LLM-as-a-Judge 评测，并集成微软研究院 PromptPex 方法论（gh models generate）基于意图分析与逆向输出规则自动生成边界测试用例。
+  verified_limitation: 深度绑定 GitHub 与 Azure 基础设施，强制启用 Azure AI Content Safety 内容安全过滤器且在 GitHub Models 体验中无法关闭；仍处预发布条款，UI 多轮评测上限 4 轮，缺乏跨云厂商独立运行与抗偏差裁判保障。
+  so_what_verdict: ADAPT
+  design_implication: 验证 GitHub Web UI + PR 评审可作为非技术专家低摩擦协作桥接方案（无需自建 CMS），并借鉴 PromptPex 逆向规则用例生成与 --json CI 输出；同时以「厂商中立、无强制托管内容过滤、本地可独立运行」作为 Q4 差异化护城河。
+  audit_status: PASS
+  audit_notes: Tier-B 核验：通过一手源索引核实 github.com/github/gh-models（2026-09-04 更新，含 gh models eval/generate 与 Azure AI Content Safety 不可关闭条款）及 GitHub 官方 Changelog（2025-05-19 仓库集成、2025-06-06 CLI 评测、2025-06-12 多轮评测）。

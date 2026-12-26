@@ -1,0 +1,12 @@
+- evidence_id: GRY-002
+  scout_role: grey_lit_scout
+  title: Your AI Product Needs Evals (Hamel Husain, 2024)
+  primary_url: https://hamel.dev/blog/posts/evals/
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 提出三层评测金字塔（成本 L3 > L2 > L1）：L1 为每次提交必跑的廉价确定性单元测试（正则、状态断言，如 Rechat/Lucy 拦截泄露 UUID）；L2 为全量/抽样日志审查与二元人工标注对齐裁判（25–50 条样本，类别不平衡时须分别看 Precision/Recall 而非总一致率）；L3 为上线后 A/B 测试。强烈警示勿迷信通用商业评测指标，应基于真实失败模式定制断言。
+  verified_limitation: 撰写于 2024 年 3 月，单企业案例（Rechat）为主；该博文原文教授二元标注与自由文本批注对齐，并未出现其后续课程中的 axial coding 术语。
+  so_what_verdict: ADAPT
+  design_implication: CI 默认门禁分层执行：每次 PR 必跑毫秒级 L1 确定性断言（格式/Schema/正则/禁用词），仅对高风险或主干合并触发 L2 定制化 Rubric 裁判；CLI 输出需支持导出 JSONL/CSV 便于人工二元校准并分别报告 Precision/Recall。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 hamel.dev/blog/posts/evals/（HTTP 200，发布日期 2024-03-29），原文核对 Level 1/2/3 定义、Rechat noExposedUUID 断言、precision/recall 警示及 Don't rely on generic evaluation frameworks 原句。

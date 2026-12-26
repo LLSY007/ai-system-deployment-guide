@@ -1,0 +1,12 @@
+- evidence_id: THY-001
+  scout_role: theory_scout
+  title: Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design (Sclar et al., ICLR 2024)
+  primary_url: https://arxiv.org/abs/2310.11324
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 语义等价的表面格式扰动（分隔符、空白字符、大小写、选项标签）在 LLaMA-2-13B 上可引发高达 76 个百分点的准确率波动；增加 few-shot 示例、扩大模型规模或指令微调均无法消除该敏感性。论文提出 FormatSpread 算法，在 GPT-3.5 上以平均单任务低于 $10 的预算采样 320 种格式以量化格式方差。
+  verified_limitation: 实验主要聚焦短指令与短输入任务，未覆盖长上下文与多轮 Agent 交互；FormatSpread 用于评估格式敏感区间而非保证产出全局最优格式。
+  so_what_verdict: ADOPT
+  design_implication: 将提示词正文中的空白符、换行与分隔符视为一等受控代码资产，禁止 CLI 静默自动格式化正文；在仓库强制 .gitattributes LF 规范，并在 CI 评测中提供可选的格式扰动方差回归检查。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：通过一手源索引实时核对 arxiv.org/abs/2310.11324 与 html/2310.11324v2（v1: 2023-10-17，v2: 2024-07-01 ICLR 2024 Camera Ready，DOI 10.48550/arXiv.2310.11324），原文明确记载 LLaMA-2-13B 最高 76 accuracy points 波动及 FormatSpread 机制。'

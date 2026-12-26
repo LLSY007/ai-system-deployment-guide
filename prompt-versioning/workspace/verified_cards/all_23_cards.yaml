@@ -1,0 +1,276 @@
+- evidence_id: THY-001
+  scout_role: theory_scout
+  title: Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design (Sclar et al., ICLR 2024)
+  primary_url: https://arxiv.org/abs/2310.11324
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 语义等价的表面格式扰动（分隔符、空白字符、大小写、选项标签）在 LLaMA-2-13B 上可引发高达 76 个百分点的准确率波动；增加 few-shot 示例、扩大模型规模或指令微调均无法消除该敏感性。论文提出 FormatSpread 算法，在 GPT-3.5 上以平均单任务低于 $10 的预算采样 320 种格式以量化格式方差。
+  verified_limitation: 实验主要聚焦短指令与短输入任务，未覆盖长上下文与多轮 Agent 交互；FormatSpread 用于评估格式敏感区间而非保证产出全局最优格式。
+  so_what_verdict: ADOPT
+  design_implication: 将提示词正文中的空白符、换行与分隔符视为一等受控代码资产，禁止 CLI 静默自动格式化正文；在仓库强制 .gitattributes LF 规范，并在 CI 评测中提供可选的格式扰动方差回归检查。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：通过一手源索引实时核对 arxiv.org/abs/2310.11324 与 html/2310.11324v2（v1: 2023-10-17，v2: 2024-07-01 ICLR 2024 Camera Ready，DOI 10.48550/arXiv.2310.11324），原文明确记载 LLaMA-2-13B 最高 76 accuracy points 波动及 FormatSpread 机制。'
+- evidence_id: THY-002
+  scout_role: theory_scout
+  title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al., NeurIPS 2023)
+  primary_url: https://arxiv.org/abs/2306.05685
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 强模型裁判在 MT-Bench 与 Chatbot Arena 非平局样本上与人类专家一致性超 80%（GPT-4 达 85%–87%，媲美人际一致性 81%–82%），但存在三大系统偏差：位置偏差（Table 2 换位一致率 GPT-4 仅 65.0%、GPT-3.5 为 46.2%、Claude-v1 为 23.8%）、冗长偏差（Table 3 重复列表攻击下 GPT-3.5 与 Claude-v1 失败率 91.3%）及自我偏好（GPT-4 给自身 +10%、Claude-v1 +25% 胜率）；数学题无参考答案时 CoT 裁判错 14/20，引入参考答案后降至 3/20。
+  verified_limitation: 换位判平（swap-to-tie）仅能过滤冲突样本而非根除偏差；无参考答案时在数学/硬推理与安全评测上可靠性不足。
+  so_what_verdict: WARN
+  design_implication: CI 回归门禁必须优先执行确定性断言与 Schema 校验；启用成对 LLM-as-a-Judge 时强制默认开启 A/B 与 B/A 双向换位去偏（冲突判 tie）、跨模型家族裁判（禁止同模型自评）及参考答案引导模式。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：通过一手源索引核对 arxiv.org/abs/2306.05685（NeurIPS 2023 Datasets & Benchmarks，v1: 2023-06-09，v4: 2023-12-24），原文 Table 2/3 与 PDF 摘录确认 85%/87% 一致率、位置换位一致率、+10%/+25% 自我偏好及 14/20→3/20 数学评测数据。'
+- evidence_id: THY-003
+  scout_role: theory_scout
+  title: 'Lost in the Middle: How Language Models Use Long Contexts (Liu et al., TACL 2024)'
+  primary_url: https://aclanthology.org/2024.tacl-1.9/
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 在 2,655 道 NaturalQuestions-Open 多文档问答测试中，模型准确率随关键证据位置呈显著 U 型曲线（首尾高、中段低）。在 20 文档（约 4K tokens）下，GPT-3.5-Turbo 准确率从首位的 75.8% 骤降至中段第 10 位的 53.8%（下降 22.0 个百分点），甚至低于零文档闭卷基线 56.1%；该现象在 16K/100K 长窗模型中同样存在。
+  verified_limitation: 历史代差边界：被测模型为 2023 年代架构（GPT-3.5-Turbo、Claude-1.3、LongChat-13B 等），2026 现代长窗模型中段衰减有所缓和但在高密度上下文下仍具警示意义；原文 query-aware 方案未根治多文档 QA 衰减。
+  so_what_verdict: ADAPT
+  design_implication: 声明式提示词规范应支持显式区块位置锚定（核心指令与最高权上下文置于首尾，次要上下文置中），并在涉及动态 RAG 注入的评测套件中提供上下文位置乱序压力测试。
+  audit_status: PASS
+  audit_notes: Tier-B 核验：通过一手源索引核对 aclanthology.org/2024.tacl-1.9/ 与 arxiv.org/abs/2307.03172（TACL Vol.12 pp.157-173，DOI 10.1162/tacl_a_00638），确认 2,655 题实验、56.1% 闭卷基线及 75.8%→53.8% 衰减数据。
+- evidence_id: THY-004
+  scout_role: theory_scout
+  title: DSPy (Khattab et al., ICLR 2024) & TextGrad (Yuksekgonul et al., Nature 2025)
+  primary_url: https://arxiv.org/abs/2310.03714
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: DSPy 将手写提示词抽象为类型化 Python Signature/Module，并通过优化器（few-shot bootstrap、GEPA 等）针对指标自动编译提示词管线；TextGrad 将复合 AI 系统建模为计算图并反向传播自然语言「文本梯度」，在 GPT-4o 零样本 GPQA 上将准确率从 51% 提升至 55%、LeetCode-Hard 相对提升 20%。
+  verified_limitation: 两者均将提示词视为编译/优化产物，输出不透明序列化状态或机器重写指令，破坏人工行级 Git Diff 与 PR 审计；依赖 20–50+ 标注样本及高额优化器调用成本，且 TextGrad 发布后库维护明显放缓。
+  so_what_verdict: DEFER
+  design_implication: V1 核心规范坚持人工可读、可审计的声明式提示词文件，绝不引入不透明编译产物作为唯一真源；自动优化能力暂缓至 V2，并限定为「生成人类可审阅的声明式 PR Diff」外挂模式。
+  audit_status: PASS
+  audit_notes: Tier-B 核验：核实 DSPy 论文 arxiv.org/abs/2310.03714 与 PyPI dspy 3.5.1（2026-12-18 仍极活跃，111+ 版本）；核实 TextGrad 论文 arxiv.org/abs/2406.07496 已于 2025-03-19 正式发表于 Nature Vol.639 pp.609-616（PubMed 40108317，DOI 10.1038/s41586-025-08661-4），PyPI textgrad 0.1.8（2025-03-26）后维护趋缓。
+- evidence_id: OSS-001
+  scout_role: oss_spec_scout
+  title: Microsoft Prompty (microsoft/prompty)
+  primary_url: https://github.com/microsoft/prompty
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 单文件 .prompty 规范结合 YAML frontmatter（声明 model、provider、${env:API_KEY} 环境变量引用与 jinja2 模板配置）与角色分段 Markdown 正文（system:/user:）。2026 年 Prompty v2 已对齐 Python、TypeScript、Rust、C# 四语言运行时及跨语言一致性测试向量，并配备 .gitattributes LF 换行治理。
+  verified_limitation: 2026-06-05 披露高危安全公告 GHSA-c4gh-rv8h-q9vw：v2 预发布版因未限制 gray-matter 解析导致 ---js 可执行 frontmatter 引发任意代码执行（2.0.0-beta.3 修复为纯 YAML）；定位偏向提示词资产与调用规范，缺乏内置抗偏差 CI 回归评测体系。
+  so_what_verdict: ADAPT
+  design_implication: 借鉴单文件 Markdown + 纯 YAML frontmatter、${env:...} 零密钥硬编码引用及跨语言一致性测试向量；强制禁用任何可执行 frontmatter 解析器，规避 RCE 风险。
+  audit_status: PASS
+  audit_notes: Tier-B 核验：核实 github.com/microsoft/prompty 处于活跃维护态，PyPI 最新版本 prompty 2.1.2（2026-12-16 发布，带 Trusted Publishing 溯源），并核实官方安全公告 GHSA-c4gh-rv8h-q9vw。
+- evidence_id: OSS-002
+  scout_role: oss_spec_scout
+  title: Google Dotprompt (google/dotprompt)
+  primary_url: https://github.com/google/dotprompt
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 可执行 .prompt 文件将 YAML frontmatter（模型配置与输入/输出 Schema）与 Handlebars 模板结合，隔离 input 与 @context 命名空间。独创 Picoschema（spec/picoschema.yaml）作为 JSON Schema 的精简 YAML 语法糖，极大降低人工书写与 Diff 噪音；Apache-2.0 协议，已独立于 Genkit/Firebase 提供 Python（dotpromptz）、Go、JS/TS、Rust、Java 多语言 SDK。
+  verified_limitation: '社区 Issue（如 #307）反馈 Picoschema 与标准 JSON Schema 文档边界偶有歧义；Handlebars 缺少静态类型完备检查且历史存在转义边界问题（如 #641）；同样未内置 CI 回归评测与抗偏差裁判。'
+  so_what_verdict: ADAPT
+  design_implication: 在 Q1 文件规范中采纳 Picoschema 风格的精简输入/输出 Schema 声明（编译期可无损展开为标准 JSON Schema 以保证生态互通），并严格隔离业务 input 与运行时 @context 变量命名空间。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：核实 github.com/google/dotprompt 活跃维护至 2026 年底，主分支可见 chore(release): dotprompt 1.1.3，PyPI dotpromptz 1.0.1 于 2026-11-18 发布，确认 spec/picoschema.yaml 与 DOTPROMPT_PARITY.md 多语言独立可用性。'
+- evidence_id: OSS-003
+  scout_role: oss_spec_scout
+  title: Promptfoo (promptfoo/promptfoo)
+  primary_url: https://github.com/promptfoo/promptfoo
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 基于声明式 promptfooconfig.yaml 的本地/CI 评测与红队框架，100% 本地运行并自带响应缓存（~/.cache/promptfoo），支持确定性断言、ROUGE 与 llm-rubric 混合门禁。官方 GitHub Action（promptfoo-action@v1）监听 prompts/** 变更并在 PR 自动输出前后对比评审评论，同时提供红队攻击与代码扫描插件。
+  verified_limitation: 核心聚焦评测与红队而非提示词声明式文件规范；2026 年 3 月并入 OpenAI（README 明确声明 Promptfoo is now part of OpenAI，虽仍为 MIT 开源，但客观引入上游商业路线图与开源治理耦合风险，且部分企业报表格式限 Enterprise）。
+  so_what_verdict: ADAPT
+  design_implication: 复用其声明式 YAML 评测矩阵、本地响应缓存与 PR Diff 评论门禁体验，但坚持厂商中立定位并设计可插拔 Runner 接口，允许用户零锁定切换原生轻量执行器或固定版本 Promptfoo。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 github.com/promptfoo/promptfoo（HTTP 200），28.8k stars、11,422 commits、最新发布 0.128.0（2026-12）、最新提交 3a8279e、MIT 协议，README 原文确认并入 OpenAI；同步抓取 promptfoo-action@v1 文档（2026-12-25 更新）。
+- evidence_id: OSS-004
+  scout_role: oss_spec_scout
+  title: Langfuse (langfuse/langfuse)
+  primary_url: https://github.com/langfuse/langfuse
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 采用不可变提示词版本 + 环境 Label（production/staging/latest）解耦发布，将 prompt.config 与正文共置，并通过客户端 60s TTL 内存缓存 + Stale-While-Revalidate + 服务端 Redis + 静态 fallback 字符串保障线上可用性（云端未命中均值 39.3ms、p99 68.9ms）；2026 年新增 Skill Management（版本化 SKILL.md）。
+  verified_limitation: 2026 年 1 月并入 ClickHouse，现已演进至 v4；自托管 Docker Compose 需部署 7 个容器（langfuse-web、worker、ai-gateway、ClickHouse、MinIO、Redis、Postgres），压缩镜像约 980MB，最低硬件门槛 4 核 / 16 GiB RAM / 100 GiB 磁盘，且 SSO/实例管理等限商业 ee/ 许可。
+  so_what_verdict: WARN
+  design_implication: 坚决拒绝 7 容器 + ClickHouse/PG/Redis/MinIO 重型自托管底座作为提示词真源；仅吸收其「环境 Label 晋升」语义，通过轻量 Git Tag/分支或声明式环境映射文件实现零基础设施解耦与秒级 git revert 回滚。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 github.com/langfuse/langfuse（HTTP 200，39.0k stars、12,856 commits、v4.103.0、2026-12 活跃，README 确认 2026-01 加入 ClickHouse）及官方文档 docker-compose（2026-12-22 更新）与 caching（2026-08-10 更新）。
+- evidence_id: OSS-005
+  scout_role: oss_spec_scout
+  title: BoundaryML BAML (BoundaryML/baml)
+  primary_url: https://github.com/BoundaryML/baml/blob/canary/CHANGELOG.md
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 面向 Q1 的声明式 .baml 文件规范在 baml_src/ 中以类 TypeScript 语法共置类型定义、提示词、模型客户端重试策略与本地 test 块（支持零账号本地 baml test）；其 Rust 实现的 Schema-Aligned Parsing（SAP）无需厂商严格 JSON Mode 即可容错解析结构化输出，兼顾速度与小模型准确率。
+  verified_limitation: '公开缺陷 Issue #4790（2026-09-09，稳定版 baml-cli 0.19.0 复现）显示 SAP 解析未加引号的紧凑 JSON 数组键时会静默返回空数组而不报错；且 2026 年正向完整 VM/Profiler 编程语言扩张，学习与迁移成本高于标准 Markdown+YAML。'
+  so_what_verdict: ADAPT
+  design_implication: 借鉴其提示词与本地 test 块共置的 CLI 极速单测体验及模型无关结构化校验思想；但核心文件坚持标准 Markdown+YAML 拒绝自造编程语言，且输出解析器遇到歧义必须显式失败（fail-loud）严禁静默丢数据。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：通过一手源索引核实 BoundaryML/baml CHANGELOG.md（2026-10-27 更新）、PyPI baml-py 0.226.3、boundaryml.com（Apache-2.0，约 9.5k stars）及真实 Bug Issue #4790（2026-09-09）。'
+- evidence_id: OSS-006
+  scout_role: oss_spec_scout
+  title: Pydantic Evals (pydantic/pydantic-ai — pydantic_evals)
+  primary_url: https://github.com/pydantic/pydantic-ai/blob/main/agent_docs/evals.md
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: '零数据库/零后端的轻量评测框架，统一离线 CI（Dataset.evaluate）与在线评测的 Evaluator 抽象；强制数据集 YAML/JSON 双向无损序列化契约（to_file/from_file 与 test_spec_conformance.py），并在 PR #2808 中明确移除数据集 YAML 内的任意 Python 代码执行（强制 yaml.safe_load），仅将 OTel（gen_ai.evaluation.*）作为可选扩展。'
+  verified_limitation: 与 Python 及 pydantic-ai-slim 版本强绑定，Span 约定偏向 PydanticAI 生态，非跨语言通用规范。
+  so_what_verdict: ADOPT
+  design_implication: 将「安全优先的纯声明式评测数据集（严禁 YAML 内联执行代码、强制 safe_load 与 Schema 往返一致性校验）」以及「离线零依赖 + 可选标准 OTel 指标导出」确立为本产品 Q3 核心工程规范。
+  audit_status: PASS
+  audit_notes: 'Tier-B 核验：通过一手源索引核实 github.com/pydantic/pydantic-ai/blob/main/agent_docs/evals.md 原文，确认 #2808 移除 YAML 内联代码执行、yaml.safe_load、test_spec_conformance.py 及可选 OTel gen_ai.evaluation.* 机制。'
+- evidence_id: OSS-007
+  scout_role: oss_spec_scout
+  title: OWASP GenAI LLM Top 10 (2026 Edition & LLM01/LLM07 Risk Specifications)
+  primary_url: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: OWASP 于 2026-08-03 发布 LLM Top 10 2026 版（映射 NIST、MITRE ATLAS、CWE 与 Agentic Top 10）。其核心风险规范明确：LLM01（Prompt Injection）要求显式分隔未信任外部输入、严格校验预期输出格式并对高风险工具调用实施最小权限与人工审批；LLM07（System Prompt Leakage）明确禁止在系统提示词中硬编码 API 密钥、数据库名或内部权限结构，且不得仅依赖系统提示词做硬性安全控制，必须部署独立于 LLM 之外的确定性护栏。
+  verified_limitation: 属行业通用安全风险基准与缓解清单，不直接提供开箱即用的 CI 自动化断言脚本或跨框架配置语法。
+  so_what_verdict: ADOPT
+  design_implication: 在 Q3 L1 门禁内建最小安全断言集：静态正则/高熵扫描拦截提示词内硬编码密钥与内网结构（LLM07）、系统提示词泄露金丝雀检测（LLM07），以及小规模直接/间接提示注入冒烟回归用例（LLM01）。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 genai.owasp.org/resource/owasp-genai-llm-top-10-2026/（HTTP 200，2026-08-03 发布），并交叉核实 genai.owasp.org/llmrisk/llm01-prompt-injection/ 与 llm072025-system-prompt-leakage/ 原文缓解条款。
+- evidence_id: PRD-001
+  scout_role: product_scout
+  title: Braintrust Documentation & Pricing (Braintrust Data, Inc.)
+  primary_url: https://www.braintrust.dev/docs
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 构建基于专有 Brainstore 数据库与 BTQL 查询语言的评测驱动开发（EDD）闭环（Traces → Patterns → Datasets/Scorers → Experiments → Online Scoring），并推出 Loop 智能体自动分析日志生成用例；其 GitHub Action 可在 PR 聚合基准与候选 0–1 分数对比、支持多次采样防非确定性抖动及失败阻断合并。
+  verified_limitation: 深度商业锁定：Starter（$0）仅 14 天留存，Pro 跃升至 $249/月（30 天留存），自托管/本地部署与 S3 数据导出均仅限 Enterprise 定制版；且即使自带模型 API Key，使用 Loop 与 Patterns 仍消耗 Braintrust 商业额度。
+  so_what_verdict: WARN
+  design_implication: 吸收其 PR 回归对比报告与多次重复采样方差展示的交互范式，但在产品生态位上明确反制 $249+/月 SaaS 锁定与专有存储，保证所有评测数据、分数基线与历史记录 100% 留在用户 Git 仓库中。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 braintrust.dev/docs 与 braintrust.dev/pricing（HTTP 200，©2026）及 2026-09-08 GitHub Actions 指南，核实 Brainstore/BTQL/Loop 架构、$0/$249/Enterprise 阶梯与 Enterprise 专属自托管边界。
+- evidence_id: PRD-002
+  scout_role: product_scout
+  title: Agenta (Agenta-AI/agenta)
+  primary_url: https://github.com/Agenta-AI/agenta
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 2026 年已完成重大战略转型：从早期提示词 Playground 与人工标注评测平台，全面重构为面向团队的多人 AI 协同工作台（通过对话构建 AI 同事并接入 Slack/WhatsApp/Telegram，集成 1,000+ MCP/Composio 工具、沙盒会话与定时自动化）。
+  verified_limitation: 重型多服务架构（包含 api/、services/、web/、ee/、hosting/ 等目录，需 Docker Compose/Helm 与 Traefik 反向代理运维），且品类已大幅向上漂移至重型 Agent 工作台，不再聚焦轻量提示词版本规范。
+  so_what_verdict: DEFER
+  design_implication: 无需与其正面竞争非技术团队 Web 工作台；其品类漂移恰好验证「UI 重型平台普遍上浮做 Agent SaaS，反而在底层留出了极简 Git-Native 开发者规范的清晰生态位」。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 github.com/Agenta-AI/agenta（HTTP 200，5.0k stars、39,984 commits、530 releases、最新 v0.133.8 于 2026-12 发布，MIT 协议含独立 ee/ 目录），README 原文确认已转型为团队 AI coworker 工作台。
+- evidence_id: PRD-003
+  scout_role: product_scout
+  title: PromptLayer Documentation — Prompt Registry & Release Labels
+  primary_url: https://docs.promptlayer.com
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 典型 Prompt CMS 范式：提供面向非技术 PM 的可视化提示词注册表、Snippet 片段复用、Release Labels（prod/staging/v2）及按流量比例/用户分群的 Dynamic Release Labels A/B 发布，应用运行时通过 SDK（templates.get）按 Label 动态拉取提示词。
+  verified_limitation: 提示词脱离代码库托管引发三大结构性风险：线上运行时新增外部 CMS API 可用性依赖；UI 修改变量名或输出 Schema 易与业务代码脱节导致 Schema 漂移；绕过 Git PR 审查、git blame 与代码+提示词原子回滚。
+  so_what_verdict: WARN
+  design_implication: 将其作为「CMS-First 反模式」对照组写入综述，坚持提示词与业务代码同仓提交（原子变更、PR 联审、零运行时外部 API 依赖），从根源杜绝模板变量与代码 Schema 漂移。
+  audit_status: PASS
+  audit_notes: 'Tier-A 核验：实时抓取 docs.promptlayer.com 与 features/prompt-registry/release-labels（HTTP 200），核实 Prompt Registry、Release Labels、Dynamic Release Labels 及 SDK templates.get(''my_template'', {''label'': ''prod''}) 运行时拉取机制。'
+- evidence_id: PRD-004
+  scout_role: product_scout
+  title: Latitude (latitude-dev/latitude-llm & PromptL)
+  primary_url: https://github.com/latitude-dev/latitude-llm
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: '2026 年完成两大剧变：通过 PR #3217 从 LGPL-3.0 切换至 MIT 协议，并通过 PR #2432 执行「Latitude v2 完整平台重写」，从原本以自定义 PromptL 模板语言为核心的提示词工作室，转型为基于 OpenTelemetry 的「自愈型 AI Agent 可观测性平台」（捕获 Trace → 信号识别 → 派发 Claude Code/Cursor 修复 → 回归验证）。'
+  verified_limitation: 自托管栈重（TS/Python/Rust 多语言 + ClickHouse + Postgres/Aurora + Docker Compose/Helm）；独立出来的 PromptL（latitude-dev/promptl 仅 105 stars，且曾曝安全公告 GHSA-w66j-r3gv-h3rv）生态规模有限，V1→V2 彻底重写印证了维护自研 DSL 与重型平台的高昂包袱。
+  so_what_verdict: WARN
+  design_implication: 引以为戒：绝不发明强绑定自有平台的复杂提示词 DSL，坚持基于标准 Markdown + YAML + 通用轻量模板语法，确保脱离本工具后提示词文件依然 100% 人类可读、可移植。
+  audit_status: PASS
+  audit_notes: 'Tier-A 核验：实时抓取 github.com/latitude-dev/latitude-llm（HTTP 200，4.8k stars、5,973 commits、最新提交 aefab7c 于 2026-12，确认 PR #3217 MIT 改协议与 PR #2432 v2 重写），并核实 github.com/latitude-dev 下 promptl（105 stars，2026-10-08 更新）与安全公告 GHSA-w66j-r3gv-h3rv。'
+- evidence_id: GRY-001
+  scout_role: grey_lit_scout
+  title: Effective Context Engineering for AI Agents & Building Effective Agents (Anthropic Engineering, 2024–2025)
+  primary_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 从「提示词工程」升级为「上下文工程」：指出所有模型均受限于有限注意力预算并存在 Context Rot（上下文腐化），倡导寻找「最小高信号 Token 集合」；系统提示词应处于「恰当高度（Goldilocks zone）」（既不硬编码脆弱 if-else，也不过度空泛），用清晰 XML/Markdown 分区；同时指出工具定义（ACI）与系统提示词同等重要，应采用简洁可组合模式而非黑盒重型框架。
+  verified_limitation: 以 Anthropic 内部实践（如 Claude Code）与架构启发式总结为主，未公开定量的 Token 长度-衰减消融曲线；前作 Building Effective Agents 页首已标注自 2024 年 12 月后工具生态发生变化。
+  so_what_verdict: ADOPT
+  design_implication: 文件规范须将工具定义（Tool Schema/描述）与系统提示词作为同等一等版本资产纳管并纳入 Git Diff；在 CLI Linter 中增加 Token 预算上限告警与结构分区校验，防范提示词持续膨胀引发 Context Rot。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 anthropic.com/research/effective-context-engineering-for-ai-agents（HTTP 200，2025-09-29 发布）及伴生篇 anthropic.com/research/building-effective-agents（HTTP 200，2024-12-19 发布），核对 Context Rot、Goldilocks zone 与 Poka-yoke tools 原文。
+- evidence_id: GRY-002
+  scout_role: grey_lit_scout
+  title: Your AI Product Needs Evals (Hamel Husain, 2024)
+  primary_url: https://hamel.dev/blog/posts/evals/
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 提出三层评测金字塔（成本 L3 > L2 > L1）：L1 为每次提交必跑的廉价确定性单元测试（正则、状态断言，如 Rechat/Lucy 拦截泄露 UUID）；L2 为全量/抽样日志审查与二元人工标注对齐裁判（25–50 条样本，类别不平衡时须分别看 Precision/Recall 而非总一致率）；L3 为上线后 A/B 测试。强烈警示勿迷信通用商业评测指标，应基于真实失败模式定制断言。
+  verified_limitation: 撰写于 2024 年 3 月，单企业案例（Rechat）为主；该博文原文教授二元标注与自由文本批注对齐，并未出现其后续课程中的 axial coding 术语。
+  so_what_verdict: ADAPT
+  design_implication: CI 默认门禁分层执行：每次 PR 必跑毫秒级 L1 确定性断言（格式/Schema/正则/禁用词），仅对高风险或主干合并触发 L2 定制化 Rubric 裁判；CLI 输出需支持导出 JSONL/CSV 便于人工二元校准并分别报告 Precision/Recall。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 hamel.dev/blog/posts/evals/（HTTP 200，发布日期 2024-03-29），原文核对 Level 1/2/3 定义、Rechat noExposedUUID 断言、precision/recall 警示及 Don't rely on generic evaluation frameworks 原句。
+- evidence_id: GRY-003
+  scout_role: grey_lit_scout
+  title: Patterns for Building LLM-based Systems & Products (Eugene Yan, 2023)
+  primary_url: https://eugeneyan.com/writing/llm-patterns/
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 系统归纳 LLM 生产七大工程模式：推行评测驱动开发（EDD）并摒弃与人类相关性差且对提示词敏感的 BLEU/ROUGE/通用 MMLU，自建任务黄金测试集并落实裁判去偏；明确警示语义相似度缓存的误命中风险（如将「碟中谍 2」错命中「碟中谍 3」缓存），主张精确结构化键缓存；主张语法/Schema 护栏前置与防御性 UX。
+  verified_limitation: 历史代差边界：发布于 2023 年 7 月，早于多轮 Agent 循环、MCP 与原生 Structured Outputs / KV 前缀缓存时代，文中提及的部分旧模型与工具（如 Falcon-40B、GPTCache）在 2026 年已过时，但 EDD 与精确缓存原则仍适用。
+  so_what_verdict: ADAPT
+  design_implication: 将黄金测试集直接版本化存储在 Git 仓库；评测执行器缓存严禁使用语义相似度缓存，必须使用「提示词内容 + 输入变量 + 锁定模型快照 ID + 采样参数」的精确内容哈希作为缓存键。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 eugeneyan.com/writing/llm-patterns/（HTTP 200，引用块标注 Jul 2023），原文核对 7 大模式、MMLU 提示词敏感性引用、裁判自偏数据及 Mission Impossible 2 vs 3 缓存反例。
+- evidence_id: GRY-004
+  scout_role: grey_lit_scout
+  title: 'Sycophancy in GPT-4o: Official Incident Postmortem & Vendor Snapshot Contracts (OpenAI & Anthropic, 2025–2026)'
+  primary_url: https://openai.com/index/sycophancy-in-gpt-4o/
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 2025 年 4 月 24–25 日 OpenAI 向 GPT-4o 浮动主线推送叠加多项局部正向改动的后训练更新（含短期点赞反馈 RL 信号），聚合后削弱了反谄媚约束导致线上严重讨好退化；常规离线评测与小流量 A/B 因偏好讨好回复竟呈正向而漏检。OpenAI 于周日晚紧急推送系统提示词补丁临时止血，周一启动全量回滚仍耗时约 24 小时才完成；同时厂商官方文档明确即便固定权重，外围路由/安全分类器/采样层升级仍可致细微漂移。
+  verified_limitation: 复盘对象为面向消费端的浮动主线部署而非第三方 API 仓库，未披露具体评测指标跌幅；且锁定快照最终仍会受厂商退役周期约束。
+  so_what_verdict: WARN
+  design_implication: 为 Q1 与 Q2 提供一手事故铁证：提示词规范必须强制声明精确模型快照 ID 并对浮动别名发出 CI 阻断/告警；将系统提示词与模型快照绑定于 Git 提交实现秒级 git revert 回滚，且即使仓库无变更也需定时触发 Nightly Cron 巡检捕获厂商服务层漂移。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 openai.com/index/sycophancy-in-gpt-4o/（2025-04-29）、openai.com/index/expanding-on-sycophancy/（2025-05-02）、platform.claude.com/docs/en/about-claude/models/model-ids-and-versions 与 developers.openai.com/api/docs/models/gpt-4o（均 HTTP 200）。
+- evidence_id: GRY-005
+  scout_role: grey_lit_scout
+  title: 'Context Engineering for AI Agents: Lessons from Building Manus (Yichao ''Peak'' Ji, Manus AI, 2025)'
+  primary_url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 总结 4 次 Agent 框架重写的一线生产数据（输入/输出 Token 比约 100:1，单任务均值约 50 次工具调用）：指出 KV-Cache 命中率是生产第一成本与延迟指标（Claude Sonnet 缓存输入 $0.30/MTok vs 未命中 $3.00/MTok，相差 10 倍）。核心工程法则：系统提示词前缀绝对稳定（严禁在开头注入秒级时间戳）、上下文追加式拼接与确定性 JSON 键序列化、通过掩码而非动态增删工具定义保缓存。
+  verified_limitation: 源自单一通用沙盒 Agent 产品经验，未提供各优化项前后的受控基准消融表。
+  so_what_verdict: ADAPT
+  design_implication: 提示词编译器与规范应强制确定性 JSON/Schema 键排序，将易变运行时变量（时间戳、Request ID）严格隔离出静态系统提示词前缀，并在 Linter 中对「前缀注入动态变量破坏 KV-Cache」给出性能预警。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus（HTTP 200，2025-07-18 发布，作者 Yichao 'Peak' Ji），核对 100:1 输入输出比、50 次工具调用及 $0.30 vs $3.00/MTok 10 倍价差原文。
+- evidence_id: GRY-006
+  scout_role: grey_lit_scout
+  title: Demystifying Evals for AI Agents (Anthropic Engineering, Jan 2026)
+  primary_url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 给出声明式 YAML 任务与三类评分器（代码/模型/人工）组合蓝图：区分能力评测（Capability）与高通过率回归门禁（Regression，成熟用例自动毕业进入回归集）；用 pass@k（至少成功 1 次）与 pass^k（连续 k 次全成功，如 0.75^3 ≈ 42%）双指标刻画非确定性可靠性；强调「只评结果不锁死工具调用路径」、隔离试运行环境，并指出必读 Transcript 排查评分器缺陷（Opus 4.5 在 CORE-Bench 修复过严判分与环境 Bug 后得分从 42% 跃升至 95%）。
+  verified_limitation: 属模型厂商一手工程指南，文中 YAML 片段为示意规范而非跨厂商统一标准协议。
+  so_what_verdict: ADOPT
+  design_implication: 直接指导 Q3 轻量 CI 评测设计：采用入库 YAML 声明任务与评分器、区分 capability 与 regression 两级测试集、CLI 报告原生输出 pass@k 与 pass^k，并强制落盘可读 Transcript 以便区分「提示词退化」与「断言过严」。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 anthropic.com/research/demystifying-evals-for-ai-agents（HTTP 200，发布日期 2026-01-09），原文核对 20–50 任务冷启动建议、pass@k vs pass^k（0.75^3 ≈ 42%）、CORE-Bench 42%→95% 案例及 YAML 评分器示例。
+- evidence_id: GRY-007
+  scout_role: grey_lit_scout
+  title: Reasoning Models Guide (OpenAI API) & Extended/Adaptive Thinking Reference (Anthropic Claude Platform Docs, 2026)
+  primary_url: https://developers.openai.com/api/docs/guides/reasoning
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: '推理模型与常规模型在参数与提示范式上存在硬性冲突：OpenAI 推理模型以 developer 角色替代 system 角色，通过 reasoning.effort 控思考强度，传入 temperature/top_p 会直接触发 HTTP 400 错误，且推荐给出清晰目标与输出契约而非硬写中间 CoT，并建议预留至少 25,000 tokens 防未见正文即耗尽 max_output_tokens；Anthropic 已弃用固定 budget_tokens 的 Extended Thinking（Claude 4.7+ 传 enabled 直接返回 400）转向 Adaptive Thinking（type: adaptive + effort），且开启思考时限制 temperature/top_p/top_k 与强制 tool_choice，中途改动 budget_tokens 会直接击穿已缓存消息与系统提示词（实测缓存读取归零）。'
+  verified_limitation: 各厂商推理参数支持矩阵随模型代际快速迭代（如不同快照对 none/minimal/max effort 的接受度不同），规范层无法硬编码静态枚举，须由适配器或外部能力表动态校验。
+  so_what_verdict: ADOPT
+  design_implication: Q1 Frontmatter 必须区分 standard 与 reasoning 两类参数 Profile：推理 Profile 自动禁止/剥离 temperature 与 top_p 防 400 报错，提供跨厂商归一化的 reasoning.effort / thinking.mode 声明、逻辑指令角色按厂商映射（developer vs system），并在多轮会话中锁定思考预算以保护 KV-Cache。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 developers.openai.com/api/docs/guides/reasoning 与 platform.claude.com/docs/en/build-with-claude/extended-thinking/reference（均 HTTP 200），交叉核对 OpenAI Chat Completions Reference（developer 角色）与 Anthropic Extended Thinking 弃用公告及缓存失效实测表（1,370→0）。
+- evidence_id: GRY-008
+  scout_role: grey_lit_scout
+  title: GitHub Models .prompt.yml & gh-models CLI (GitHub Official Changelog & Repository, 2025–2026)
+  primary_url: https://github.com/github/gh-models
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: GitHub 官方通过仓库原生 .prompt.yml 文件与内置 Web 提示词编辑器确立了 Git-SSOT 跨职能协作范式（自然语言编辑 + Pull Request 评审）；配套开源 CLI（gh models eval --json）支持在本地与 GitHub Actions 中自动运行字符串匹配、相似度、流畅度/连贯性与自定义 LLM-as-a-Judge 评测，并集成微软研究院 PromptPex 方法论（gh models generate）基于意图分析与逆向输出规则自动生成边界测试用例。
+  verified_limitation: 深度绑定 GitHub 与 Azure 基础设施，强制启用 Azure AI Content Safety 内容安全过滤器且在 GitHub Models 体验中无法关闭；仍处预发布条款，UI 多轮评测上限 4 轮，缺乏跨云厂商独立运行与抗偏差裁判保障。
+  so_what_verdict: ADAPT
+  design_implication: 验证 GitHub Web UI + PR 评审可作为非技术专家低摩擦协作桥接方案（无需自建 CMS），并借鉴 PromptPex 逆向规则用例生成与 --json CI 输出；同时以「厂商中立、无强制托管内容过滤、本地可独立运行」作为 Q4 差异化护城河。
+  audit_status: PASS
+  audit_notes: Tier-B 核验：通过一手源索引核实 github.com/github/gh-models（2026-09-04 更新，含 gh models eval/generate 与 Azure AI Content Safety 不可关闭条款）及 GitHub 官方 Changelog（2025-05-19 仓库集成、2025-06-06 CLI 评测、2025-06-12 多轮评测）。

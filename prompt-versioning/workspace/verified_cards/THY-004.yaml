@@ -1,0 +1,12 @@
+- evidence_id: THY-004
+  scout_role: theory_scout
+  title: DSPy (Khattab et al., ICLR 2024) & TextGrad (Yuksekgonul et al., Nature 2025)
+  primary_url: https://arxiv.org/abs/2310.03714
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: DSPy 将手写提示词抽象为类型化 Python Signature/Module，并通过优化器（few-shot bootstrap、GEPA 等）针对指标自动编译提示词管线；TextGrad 将复合 AI 系统建模为计算图并反向传播自然语言「文本梯度」，在 GPT-4o 零样本 GPQA 上将准确率从 51% 提升至 55%、LeetCode-Hard 相对提升 20%。
+  verified_limitation: 两者均将提示词视为编译/优化产物，输出不透明序列化状态或机器重写指令，破坏人工行级 Git Diff 与 PR 审计；依赖 20–50+ 标注样本及高额优化器调用成本，且 TextGrad 发布后库维护明显放缓。
+  so_what_verdict: DEFER
+  design_implication: V1 核心规范坚持人工可读、可审计的声明式提示词文件，绝不引入不透明编译产物作为唯一真源；自动优化能力暂缓至 V2，并限定为「生成人类可审阅的声明式 PR Diff」外挂模式。
+  audit_status: PASS
+  audit_notes: Tier-B 核验：核实 DSPy 论文 arxiv.org/abs/2310.03714 与 PyPI dspy 3.5.1（2026-12-18 仍极活跃，111+ 版本）；核实 TextGrad 论文 arxiv.org/abs/2406.07496 已于 2025-03-19 正式发表于 Nature Vol.639 pp.609-616（PubMed 40108317，DOI 10.1038/s41586-025-08661-4），PyPI textgrad 0.1.8（2025-03-26）后维护趋缓。

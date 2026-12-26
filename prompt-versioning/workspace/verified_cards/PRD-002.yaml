@@ -1,0 +1,12 @@
+- evidence_id: PRD-002
+  scout_role: product_scout
+  title: Agenta (Agenta-AI/agenta)
+  primary_url: https://github.com/Agenta-AI/agenta
+  source_tier: primary
+  last_verified_date: '2026-12-26'
+  core_insight: 2026 年已完成重大战略转型：从早期提示词 Playground 与人工标注评测平台，全面重构为面向团队的多人 AI 协同工作台（通过对话构建 AI 同事并接入 Slack/WhatsApp/Telegram，集成 1,000+ MCP/Composio 工具、沙盒会话与定时自动化）。
+  verified_limitation: 重型多服务架构（包含 api/、services/、web/、ee/、hosting/ 等目录，需 Docker Compose/Helm 与 Traefik 反向代理运维），且品类已大幅向上漂移至重型 Agent 工作台，不再聚焦轻量提示词版本规范。
+  so_what_verdict: DEFER
+  design_implication: 无需与其正面竞争非技术团队 Web 工作台；其品类漂移恰好验证「UI 重型平台普遍上浮做 Agent SaaS，反而在底层留出了极简 Git-Native 开发者规范的清晰生态位」。
+  audit_status: PASS
+  audit_notes: Tier-A 核验：实时抓取 github.com/Agenta-AI/agenta（HTTP 200，5.0k stars、39,984 commits、530 releases、最新 v0.133.8 于 2026-12 发布，MIT 协议含独立 ee/ 目录），README 原文确认已转型为团队 AI coworker 工作台。
