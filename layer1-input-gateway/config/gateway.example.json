@@ -1,0 +1,24 @@
+{
+  "project_id": "my_flagship_project",
+  "workspace_dir": "./.fde_workspace",
+  "primary_provider": {
+    "type": "openai_compatible",
+    "model_name": "deepseek-chat",
+    "model_family": "deepseek",
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key_env": "OPENAI_API_KEY"
+  },
+  "blind_tester_provider": {
+    "type": "gemini_rest",
+    "model_name": "gemini-2.5-pro",
+    "model_family": "gemini",
+    "api_key_env": "GEMINI_API_KEY"
+  },
+  "guardrails": {
+    "sandbox_max_turns": 5,
+    "sandbox_max_context_ratio": 0.30,
+    "blind_test_max_cards_per_batch": 3,
+    "blind_test_max_reinspection_rounds": 2,
+    "blind_test_max_temperature": 0.2
+  }
+}
