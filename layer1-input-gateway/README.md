@@ -18,7 +18,7 @@ The goal is to organize human inputs into five slots, record versions, identify 
 
 ### 1. Verify the deterministic CLI and offline examples
 
-Use the repository root as the current directory. No API credentials, network, installation or PYTHONPATH setup are needed for these commands.
+From the repository root, run `cd layer1-input-gateway` before running the commands below. No API credentials, network, installation or PYTHONPATH setup are needed for these commands.
 
 ```sh
 python3 -m fde_gateway --version
@@ -78,4 +78,4 @@ fde-gateway init-host --target ./installed-fde-kit
 - `fde_gateway/`: models, guardrails, providers, five SDK wrappers, state storage and CLI.
 - `tests/`, `benchmarks/`, `examples/`: executable local checks and demos.
 - `docs/`: design rationale, human and AI operating instructions, architecture and historical benchmark material.
-- `pyproject.toml`, `Makefile`, `.github/workflows/ci.yml`: packaging and verification entry points.
+- `pyproject.toml`, `Makefile`, [CI workflow](../.github/workflows/ci.yml): packaging and verification entry points.

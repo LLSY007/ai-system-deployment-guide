@@ -6,10 +6,18 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: layer1-input-gateway
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.9", "3.10", "3.11", "3.12"]
 
@@ -45,3 +53,13 @@ jobs:
           cd "$RUNNER_TEMP"
           "$RUNNER_TEMP/fde-wheel-venv/bin/fde-gateway" --version
           "$RUNNER_TEMP/fde-wheel-venv/bin/fde-gateway" init-host --target ./fde-wheel-host
+
+      - name: Test the portable gateway outside the repository
+        working-directory: .
+        run: |
+          python scripts/package_gateway.py
+          python -m zipfile -e applications/gateway.zip "$RUNNER_TEMP/portable"
+          cd "$RUNNER_TEMP/portable/gateway"
+          python -m examples.quickstart_offline
+          python -m examples.simulate_host_app_agent_cli
+          python -m fde_gateway init-host --target ./my-host

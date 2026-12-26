@@ -4,6 +4,12 @@
 
 > **Personal FDE Playbook** — Go from chatting with AI to deploying a system that handles real tasks.
 
+## Start with a real task
+
+[Module map (Chinese)](MODULES.md) · [Research](layer1-input-gateway/docs/SYSTEM_CONSTITUTION_v3.2-rc2.md) · [Human guide](layer1-input-gateway/docs/HUMAN_GUIDE.md) · [Offline gateway ZIP](applications/gateway.zip)
+
+Before Stage 1, use the gateway to agree on scope, constraints and acceptance criteria. Hand the approved task to the [self-contained information gathering prompt (Chinese)](applications/information-gathering.md). Each module separates evidence, guidance and the files needed to run it.
+
 ## 👋 Why I built this repository
 
 Many people install powerful AI agents and still use them as search boxes or for one-off conversations. How do you make an agent part of your daily work? How do you build a workflow you can rely on from scratch?
@@ -37,6 +43,11 @@ This playbook helps beginners approach their own work like a **forward deployed 
 | 1 · Information gathering | [信息收集指南](01_给AI初学者的信息收集指南/信息收集指南.md) | [Information Gathering for AI Beginners](information-gathering.en.md) |
 | 2 · System setup | `02_系统工程设置指南/` | In progress |
 | 3 · Improving the system in use | `03_运行优化指南/` | Planned |
+
+### Further reading and hands-on practice
+
+* [Deep Learning Handbook (Chinese)](大模型从训练到落地-深度学习手册.md) follows a language model from training through evaluation and deployment, with a section on interview preparation.
+* [Layer-1 Input Gateway](layer1-input-gateway/) (v1.2.0-rc2) is a Stage 2 prototype. It tracks requirement revisions, flags conflicts for human review and checks deliverables. From `layer1-input-gateway/`, run `python3 -m examples.quickstart_offline` to try the SDK without an API key.
 
 ## 🚀 Two ways to use this repository
 
