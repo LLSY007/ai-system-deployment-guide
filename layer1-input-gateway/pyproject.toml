@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fde-layer1-gateway"
+version = "1.2.0rc2"
+description = "FDE Layer-1 Dual-Mode Multi-Agent System (Host APP Agent Zero-API Mode + Standalone Live API Mode) with Hardened Deterministic Constitutional Guardrails"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{name = "LLSY007", email = "maintainer@ai-system-deployment-guide.dev"}]
+keywords = ["llm", "ai-agents", "harness-engineering", "prompt-compilation", "guardrails", "multi-agent", "fde"]
+dependencies = []
+
+[project.scripts]
+fde-gateway = "fde_gateway.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fde_gateway*"]
+
+[tool.setuptools.package-data]
+"fde_gateway.resources" = ["host_agent/*.md", "host_agent/subagents/*.md"]

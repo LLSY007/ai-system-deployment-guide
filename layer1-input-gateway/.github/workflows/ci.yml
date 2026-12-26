@@ -1,0 +1,47 @@
+name: FDE Layer-1 Dual-Mode Gateway CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Bytecode & Syntax Check
+        run: python -m compileall -q fde_gateway tests benchmarks examples
+
+      - name: Run repository test suites
+        run: python -m unittest discover -s tests -v
+
+      - name: Run Stress & 10-Vector Adversarial Benchmark
+        run: python -m benchmarks.run_optimization_bench
+
+      - name: Smoke Test Both Modes (Standalone API Sim + Host APP Agent Zero-API CLI)
+        run: |
+          python -m examples.quickstart_offline
+          python -m examples.simulate_host_app_agent_cli
+          python -m fde_gateway --version
+
+      - name: Build and install wheel into fresh environment
+        shell: bash
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheels" .
+          python -m venv "$RUNNER_TEMP/fde-wheel-venv"
+          "$RUNNER_TEMP/fde-wheel-venv/bin/python" -m pip install --no-deps --no-index "$RUNNER_TEMP"/wheels/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/fde-wheel-venv/bin/fde-gateway" --version
+          "$RUNNER_TEMP/fde-wheel-venv/bin/fde-gateway" init-host --target ./fde-wheel-host
