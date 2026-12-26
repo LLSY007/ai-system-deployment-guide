@@ -1,0 +1,10 @@
+Processing ./src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: fde-layer1-gateway
+  Building wheel for fde-layer1-gateway (pyproject.toml): started
+  Building wheel for fde-layer1-gateway (pyproject.toml): finished with status 'done'
+  Created wheel for fde-layer1-gateway: filename=fde_layer1_gateway-1.2.0rc2-py3-none-any.whl size=87356 sha256=e46458b603fb1484a5077cc230c86d5792b8daab60c6be7a2dfa9ebde15d9900
+  Stored in directory: /workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/tmp/pip-ephem-wheel-cache-ssvbzf2s/wheels/39/14/00/e38eedb6b801b0c89b258f3987a7448baa77b22d3639cb3457
+Successfully built fde-layer1-gateway
+

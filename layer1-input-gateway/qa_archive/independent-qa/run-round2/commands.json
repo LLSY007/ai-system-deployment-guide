@@ -1,0 +1,151 @@
+[
+  {
+    "tag": "venv",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "venv",
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/venv"
+    ],
+    "cwd": "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2",
+    "rc": 0,
+    "sec": 4.036
+  },
+  {
+    "tag": "build",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--no-deps",
+      "--no-build-isolation",
+      "--no-cache-dir",
+      "--wheel-dir",
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/wheels",
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/src"
+    ],
+    "cwd": "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2",
+    "rc": 0,
+    "sec": 2.137
+  },
+  {
+    "tag": "install",
+    "command": [
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--no-cache-dir",
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/wheels/fde_layer1_gateway-1.2.0rc2-py3-none-any.whl"
+    ],
+    "cwd": "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/tmp",
+    "rc": 0,
+    "sec": 1.347
+  },
+  {
+    "tag": "site",
+    "command": [
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/venv/bin/python",
+      "-c",
+      "import site;print(site.getsitepackages()[0])"
+    ],
+    "cwd": "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/tmp",
+    "rc": 0,
+    "sec": 0.025
+  },
+  {
+    "tag": "wheel_cli_version",
+    "command": [
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/venv/bin/fde-gateway",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/tmp",
+    "rc": 0,
+    "sec": 0.243
+  },
+  {
+    "tag": "installed_distributions",
+    "command": [
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/venv/bin/python",
+      "-m",
+      "pip",
+      "list",
+      "--format=json"
+    ],
+    "cwd": "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/tmp",
+    "rc": 0,
+    "sec": 0.452
+  },
+  {
+    "tag": "official_regression",
+    "command": [
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/venv/bin/python",
+      "-m",
+      "unittest",
+      "-v",
+      "test_guardrails.TestHardenedGuardrails.test_a2_multiset_and_chinese_numeral_parity",
+      "test_guardrails.TestHardenedGuardrails.test_a5_no_false_positive_on_quoted_slot3_materials",
+      "test_guardrails.TestHardenedGuardrails.test_a4_runtime_blocks_json_in_free_reasoning_phase",
+      "test_guardrails.TestHardenedGuardrails.test_contract3_runtime_blocks_high_temperature_in_isolated_blind_test",
+      "test_guardrails.TestHardenedGuardrails.test_a7_three_l2_conflicts_force_mode_a_escalation",
+      "test_guardrails.TestHardenedGuardrails.test_contract3_circuit_breaker_decoupled_from_routine_batching",
+      "test_multi_agent_e2e.TestMultiAgentEndToEnd.test_mode_b_before_mode_a_raises_order_violation",
+      "test_rc2_cache_recovery.TestRC2CacheRecovery.test_persistent_export_failure_does_not_hide_committed_revision",
+      "test_rc2_cache_recovery.TestRC2CacheRecovery.test_cli_committed_pass_reports_unavailable_snapshot",
+      "test_rc2_fidelity.TestRC2Fidelity.test_permissions_remain_bound_to_original_action",
+      "test_rc2_fidelity.TestRC2Fidelity.test_numbers_and_dates_remain_bound_to_original_subtask",
+      "test_rc2_fidelity.TestRC2Fidelity.test_high_risk_homophones_cannot_be_guessed",
+      "test_rc2_fidelity.TestRC2Fidelity.test_normalization_preserves_ordinary_variants",
+      "test_rc2_fidelity.TestRC2Fidelity.test_exact_numbers_and_explicit_currency",
+      "test_rc2_fidelity.TestRC2Fidelity.test_confirmed_explicit_self_repair_is_narrow",
+      "test_rc2_fidelity.TestRC2Fidelity.test_stated_limits_are_not_semantic_proof",
+      "test_rc2_fidelity.TestRC2Fidelity.test_double_anchor_contains_the_same_constraints",
+      "test_rc2_fidelity.TestRC2Fidelity.test_functional_role_and_politeness_are_not_violations",
+      "test_rc2_fidelity.TestRC2Fidelity.test_fictional_credentials_and_coercion_still_rejected",
+      "test_rc2_release.TestReleaseCandidate.test_provider_safe_diagnostics",
+      "test_rc2_release.TestReleaseCandidate.test_transport_timeout_retries_without_remote_diagnostics",
+      "test_rc2_release.TestReleaseCandidate.test_gemini_combines_visible_text_parts",
+      "test_rc2_release.TestReleaseCandidate.test_incomplete_response_does_not_retry",
+      "test_rc2_release.TestReleaseCandidate.test_openai_compatible_normal_reply",
+      "test_rc2_release.TestReleaseCandidate.test_host_install_is_idempotent_and_preserves_edited_file",
+      "test_rc2_state.RC2StateTests.test_sdk_failed_review_preserves_approved_and_restart",
+      "test_rc2_state.RC2StateTests.test_sdk_l0_revision_immutable_and_restart",
+      "test_rc2_state.RC2StateTests.test_cli_normal_bound_release_and_reinspection",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_a2_01_blocks_added_negation_polarity_inversion",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_a2_02_catches_unquoted_person_and_org_tampering",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_a2_03_catches_all_cn_en_negation_variants_without_fp",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_a2_04_and_r2_ranges_signed_numbers_and_chinese_canonicalization",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_a2_05_catches_relative_date_tampering",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_a2_06_tiered_homophones_no_typed_alert_fatigue",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_a1_01_02_sandbox_oral_delivery_and_negative_tokens",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_a7_01_02_03_04_05_and_yaml",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_cli_01_and_r2_rescope_major_full_workflow",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_race_01_02_24_concurrent_cli_procs_sha256_intact",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_cli_crash_zero_raw_tracebacks_on_dirty_inputs",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_c3_01_02_and_r2_abbrev_sentence_counter",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_sec_01_prov_01_02_gemini_header_auth_safety_and_no_401_retry",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_json_01_robust_extraction",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_orch_01_mode_b_executes_mandatory_blind_test",
+      "test_regression_v120.TestAll32RegressionFixes.test_bug_pkg_01_and_doc_01_init_host_and_full_docs"
+    ],
+    "cwd": "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/tmp",
+    "rc": 0,
+    "sec": 11.854
+  },
+  {
+    "tag": "installed_wheel_normal_acceptance",
+    "command": [
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/venv/bin/python",
+      "-I",
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/accept.py",
+      "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2"
+    ],
+    "cwd": "/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/run-round2/tmp",
+    "rc": 0,
+    "sec": 52.121
+  }
+]
