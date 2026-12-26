@@ -1,0 +1,13 @@
+{
+  "raised": "OSError",
+  "injected": [
+    "project_spec_v1.1.json"
+  ],
+  "current_version": "v1.1",
+  "restored_version": "v1.1",
+  "old_retained": true,
+  "history": [
+    "v1.0",
+    "v1.1"
+  ]
+}

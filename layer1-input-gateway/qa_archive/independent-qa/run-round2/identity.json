@@ -1,0 +1,21 @@
+{
+  "python": "3.12.16",
+  "release": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_sha256": "812f9f38356576fb29b41a0ddcdcba47c248ac699af162d51a7a7b0e58181b0f",
+  "files": 61,
+  "wheel": "fde_layer1_gateway-1.2.0rc2-py3-none-any.whl",
+  "wheel_sha256": "e46458b603fb1484a5077cc230c86d5792b8daab60c6be7a2dfa9ebde15d9900",
+  "harness_sha256": "cb63f6928d6e6d35c1e9958ecb8699a182bf2b13f6b4077baf44cc08558aa11c",
+  "dispatcher_sha256": "20d5085dd56e7abc2a749eecac7ffdf470fe1592364fb8446f8ed194166e879e",
+  "offline_installed": [
+    {
+      "name": "fde-layer1-gateway",
+      "version": "1.2.0rc2"
+    },
+    {
+      "name": "pip",
+      "version": "26.3"
+    }
+  ],
+  "test_selection_sha256": "b405fdbac31e50b00f606faeb96e28b965958059129e1395495fe021953b22f3"
+}

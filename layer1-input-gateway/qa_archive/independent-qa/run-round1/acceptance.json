@@ -1,0 +1,98 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "version": "1.2.0rc2",
+  "tests": {
+    "wheel_version_outside_source": {
+      "status": "PASS",
+      "details": "fde-gateway 1.2.0-rc2",
+      "sec": 0.268
+    },
+    "CLI_SDK_fidelity": {
+      "status": "PASS",
+      "details": {
+        "cli_sdk_matched": 4,
+        "positive": 2,
+        "negative": 2
+      },
+      "sec": 1.704
+    },
+    "restart_preserve": {
+      "status": "FAIL",
+      "detail": "AssertionError: ",
+      "trace": "Traceback (most recent call last):\n  File \"/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/accept.py\", line 22, in check\n    try: details=func(); report=dict(status='PASS', details=details)\n                 ^^^^^^\n  File \"/workspace/scratch/a7ef15e33b91/fde-rc2-20261225/independent-qa/accept.py\", line 84, in restart\n    a.run_mode_b(UPDATE); assert s.load_latest(pid).version=='v1.2'\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "sec": 0.208
+    },
+    "failed_review_rolls_back": {
+      "status": "PASS",
+      "details": {
+        "status": "MODE_B_HALTED_BLIND_TEST"
+      },
+      "sec": 0.072
+    },
+    "transient_storage_error_old_version_survives": {
+      "status": "PASS",
+      "details": {
+        "simulated_fault": "one failed local write, on authoritative project_commit.json",
+        "caught": "OSError",
+        "old_version": "v1.0",
+        "retry_result": "v1.1"
+      },
+      "sec": 0.086
+    },
+    "candidate_receipt_and_stale_output_rejected": {
+      "status": "PASS",
+      "details": {
+        "approved_versions": [
+          "v1.0",
+          "v1.1"
+        ],
+        "candidate_receipt": true,
+        "old_draft_rejected": "ValueError",
+        "old_output_review_rejected": "ValueError"
+      },
+      "sec": 3.351
+    },
+    "24_requests_8_workers": {
+      "status": "PASS",
+      "details": {
+        "submitted": 24,
+        "success": 24,
+        "max_workers": 8,
+        "stored_turns": 24,
+        "audit_rows": 24,
+        "p50_ms": 1568.0,
+        "p95_ms": 2665.7,
+        "p99_ms": 2700.2
+      },
+      "sec": 5.635
+    },
+    "100_requests_8_workers": {
+      "status": "PASS",
+      "details": {
+        "submitted": 100,
+        "success": 100,
+        "max_workers": 8,
+        "stored_turns": 100,
+        "audit_rows": 100,
+        "p50_ms": 1460.2,
+        "p95_ms": 3243.2,
+        "p99_ms": 3515.3
+      },
+      "sec": 20.529
+    },
+    "200_isolated_two_version_workflows": {
+      "status": "PASS",
+      "details": {
+        "workflows": 200,
+        "mode_a": 200,
+        "mode_b": 200,
+        "old_snapshot_checks": 200,
+        "p50_ms": 100.9,
+        "p95_ms": 378.2,
+        "p99_ms": 943.7
+      },
+      "sec": 31.622
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "version": "1.2.0rc2",
+  "tests": {
+    "wheel_version_outside_source": {
+      "status": "PASS",
+      "details": "fde-gateway 1.2.0-rc2",
+      "sec": 0.238
+    },
+    "installed_wheel_host_kit": {
+      "status": "PASS",
+      "details": {
+        "packaged_markdown": 7,
+        "idempotent": true,
+        "preserves_customization": true
+      },
+      "sec": 0.607
+    },
+    "CLI_SDK_fidelity": {
+      "status": "PASS",
+      "details": {
+        "cli_sdk_matched": 4,
+        "positive": 2,
+        "negative": 2
+      },
+      "sec": 0.894
+    },
+    "restart_preserve": {
+      "status": "PASS",
+      "details": {
+        "verified": [
+          "restart-v1.1",
+          "re-init preserves both revisions",
+          "Mode B advances v1.2"
+        ]
+      },
+      "sec": 0.206
+    },
+    "failed_review_rolls_back": {
+      "status": "PASS",
+      "details": {
+        "status": "MODE_B_HALTED_BLIND_TEST"
+      },
+      "sec": 0.184
+    },
+    "transient_storage_error_old_version_survives": {
+      "status": "PASS",
+      "details": {
+        "simulated_fault": "one failed local write, on authoritative project_commit.json",
+        "caught": "OSError",
+        "old_version": "v1.0",
+        "retry_result": "v1.1"
+      },
+      "sec": 0.426
+    },
+    "cache_write_failure_after_authoritative_commit": {
+      "status": "PASS",
+      "details": {
+        "committed": "v1.1",
+        "old_snapshot_preserved": true,
+        "cache_failure_attempts": 4,
+        "cache_recovered": true,
+        "caller_receipt": "RECEIPT_MERGED_L1",
+        "initial_cache_status": "REPAIR_PENDING",
+        "final_cache_status": "SYNCED"
+      },
+      "sec": 0.184
+    },
+    "candidate_receipt_and_stale_output_rejected": {
+      "status": "PASS",
+      "details": {
+        "approved_versions": [
+          "v1.0",
+          "v1.1"
+        ],
+        "candidate_receipt": true,
+        "old_draft_rejected": "ValueError",
+        "old_output_review_rejected": "ValueError"
+      },
+      "sec": 4.174
+    },
+    "24_requests_8_workers": {
+      "status": "PASS",
+      "details": {
+        "submitted": 24,
+        "success": 24,
+        "max_workers": 8,
+        "stored_turns": 24,
+        "audit_rows": 24,
+        "p50_ms": 1243.5,
+        "p95_ms": 2927.3,
+        "p99_ms": 3173.3
+      },
+      "sec": 5.136
+    },
+    "100_requests_8_workers": {
+      "status": "PASS",
+      "details": {
+        "submitted": 100,
+        "success": 100,
+        "max_workers": 8,
+        "stored_turns": 100,
+        "audit_rows": 100,
+        "p50_ms": 1805.5,
+        "p95_ms": 2946.5,
+        "p99_ms": 3232.8
+      },
+      "sec": 23.716
+    },
+    "200_isolated_two_version_workflows": {
+      "status": "PASS",
+      "details": {
+        "workflows": 200,
+        "mode_a": 200,
+        "mode_b": 200,
+        "old_snapshot_checks": 200,
+        "p50_ms": 66.9,
+        "p95_ms": 168.8,
+        "p99_ms": 300.5
+      },
+      "sec": 16.004
+    }
+  }
+}
