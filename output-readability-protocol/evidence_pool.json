@@ -1,0 +1,534 @@
+[
+  {
+    "id": "S01",
+    "claim": "多元文献综述（MLR）是在正式学术文献之外系统纳入灰色文献（博客、视频、白皮书等）的文献综述扩展范式，可同时总结领域研究前沿（state-of-the-art）与工程实践现状（state-of-practice）。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Guidelines for including grey literature and conducting multivocal literature reviews in software engineering",
+    "author_year": "Garousi, Felderer, & Mäntylä (2019)",
+    "url_or_doi": "https://doi.org/10.1016/j.infsof.2018.09.006",
+    "verbatim_snippet": "A Multivocal Literature Review (MLR) is a form of a Systematic Literature Review (SLR) which includes the grey literature (e.g., blog posts, videos and white papers) in addition to the published (formal) literature (e.g., journal and conference papers). MLRs are useful for both researchers and practitioners since they provide summaries both the state-of-the art and –practice in a given area.",
+    "verified": true
+  },
+  {
+    "id": "S02",
+    "claim": "Robert E. Horn (1989) 在《Mapping Hypertext》数字书原件中系统阐述信息映射法五大原则：分块（chunking）、标签化（labeling）、相关性（relevance）、一致性（consistency）与分块标签层级（Hierarchy of Chunking and Labeling）。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Mapping Hypertext: The Analysis, Organization, and Display of Knowledge for the Next Generation of On-Line Text and Graphics",
+    "author_year": "Robert E. Horn (1989)",
+    "url_or_doi": "https://ia800706.us.archive.org/26/items/mappinghypertext0000horn/mappinghypertext0000horn.pdf",
+    "verbatim_snippet": "principles of chunking, labeling, relevance and consistency; Principle: Hierarchy of Chunking and Labeling (Internet Archive digital book scan).",
+    "verified": true,
+    "source_format": "数字书（Internet Archive 扫描原件，具同等可信力）"
+  },
+  {
+    "id": "S03",
+    "claim": "Edward R. Tufte (1983/2001) 在《The Visual Display of Quantitative Information》中提出数据墨水比（The data-ink ratio）原则，主张突出数据本身并删减非数据视觉噪声（按终审裁定标为数字书/官方专著，具同等可信力）。",
+    "tier": "[T1 学术实证]",
+    "source_title": "The Visual Display of Quantitative Information",
+    "author_year": "Edward R. Tufte (1983/2001)",
+    "url_or_doi": "https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/",
+    "verbatim_snippet": "Editing and improving graphics. The data-ink ratio. (Official Graphics Press book catalog; marked as digital book with equivalent credibility per human final approval.)",
+    "verified": true,
+    "source_format": "数字书/官方专著（具同等可信力）"
+  },
+  {
+    "id": "S04",
+    "claim": "Robert F. Lorch Jr. (1989) 综述表明，文本信号装置（标题、小标题、预览、摘要、排版线索等）在不增加实质内容的前提下强调文本结构或重点，几乎所有信号都能提升被标记信息的记忆效果，而未标记信息的记忆通常不受影响；关于过度标记稀缺效应的细则位于付费正文内。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Text-signaling devices and their effects on reading and memory processes",
+    "author_year": "Robert F. Lorch Jr. (1989)",
+    "url_or_doi": "https://doi.org/10.1007/BF01320135",
+    "verbatim_snippet": "Signals are writing devices that emphasize aspects of a text's content or structure without adding to the content of the text. ... Virtually all types of signals produce better memory for information they cue in a text, whereas memory for unsignaled information often is unaffected.",
+    "verified": true
+  },
+  {
+    "id": "S05",
+    "claim": "Simplification Centre 文档基准研究（Waller, 2011；引自 Moys, 2017）从四个视觉维度评估文档可用性：易辨度（Legibility，含字体、对齐与行宽）、图形元素（列表/图表/表格）、结构（Structure）与整体印象（Impression）。",
+    "tier": "[T1 学术实证]",
+    "source_title": "What makes a good document? The criteria we use (Simplification Centre Technical Papers 2; cited in Moys, 2017)",
+    "author_year": "Robert Waller (2011; cited in Moys, 2017)",
+    "url_or_doi": "https://centaur.reading.ac.uk/69200/3/JLMoys_credibility_v3.pdf",
+    "verbatim_snippet": "identifies four areas of design criteria ... 1 Legibility – incorporating both the use of legible fonts and layout attributes (such as text alignment and adopting an appropriate column measure for the text size) to improve ease of reading 2 Graphic elements – the use of bulleted or numbered lists, charts, diagrams, graphs, tables and other graphic devices 3 Structure ... 4 Impression",
+    "verified": true
+  },
+  {
+    "id": "S06",
+    "claim": "Allan Paivio 的双重编码理论（DCT）基于言语表征系统与非言语/意象表征系统两大具有不同结构与功能属性的子系统及其交互来解释人类记忆与认知。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Dual coding theory: Retrospect and current status",
+    "author_year": "Allan Paivio (1991)",
+    "url_or_doi": "https://doi.org/10.1037/h0084295",
+    "verbatim_snippet": "These assumptions, of which DCT is comprised, pertain to the structural and functional properties of nonverbal and verbal representational systems and their empirical implications for memory, language, and cognition generally.",
+    "verified": true
+  },
+  {
+    "id": "S07",
+    "claim": "Lee & See (2004) 指出，在自动化系统中，当复杂性与意外情境使人无法完全理解系统内部机制时，信任通过分析性、类比性与情感性过程引导依赖；信任失配会导致不恰当的依赖（过度依赖或弃用）。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Trust in automation: designing for appropriate reliance",
+    "author_year": "John D. Lee & Katrina A. See (2004)",
+    "url_or_doi": "https://doi.org/10.1518/hfes.46.1.50_30392",
+    "verbatim_snippet": "Automation is often problematic because people fail to rely upon it appropriately. ... In particular, trust guides reliance when complexity and unanticipated situations make a complete understanding of the automation impractical. ... These characteristics can influence trust through analytic, analogical, and affective processes.",
+    "verified": true
+  },
+  {
+    "id": "S08",
+    "claim": "Buçinca 等人 (2021) 实验（N=199）证明，单纯为 AI 决策添加解释无法减少过度依赖，而认知强制函数（Cognitive Forcing Functions）可显著降低过度依赖；但效果最好的设计主观评分最低，且对高认知需求（Need for Cognition）用户收益更大。",
+    "tier": "[T1 学术实证]",
+    "source_title": "To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making",
+    "author_year": "Zana Buçinca, Maja Barbara Malaya, & Krzysztof Z. Gajos (2021)",
+    "url_or_doi": "https://doi.org/10.1145/3449287",
+    "verbatim_snippet": "We conducted an experiment (N=199), in which we compared our three cognitive forcing designs to two simple explainable AI approaches and to a no-AI baseline. The results demonstrate that cognitive forcing significantly reduced overreliance compared to the simple explainable AI approaches. However, there was a trade-off: people assigned the least favorable subjective ratings to the designs that reduced the overreliance the most.",
+    "verified": true
+  },
+  {
+    "id": "S09",
+    "claim": "Vasconcelos 等人 (2023) 通过 5 项研究（N=731）建立成本-收益框架，证明任务难度、解释理解难度与激励共同影响人类是否核查 AI；既有研究中解释无效的部分原因在于解释未充分降低验证 AI 预测的认知成本。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Explanations Can Reduce Overreliance on AI Systems During Decision-Making",
+    "author_year": "Helena Vasconcelos, Matthew Jörke, Madeleine Grunde-McLaughlin, Tobias Gerstenberg, Michael Bernstein, & Ranjay Krishna (2023)",
+    "url_or_doi": "https://doi.org/10.1145/3579605",
+    "verbatim_snippet": "Through 5 studies (N = 731), we find that costs such as task difficulty (Study 1), explanation difficulty (Study 2, 3), and benefits such as monetary compensation (Study 4) affect overreliance. ... Our results suggest that some of the null effects found in literature could be due in part to the explanation not sufficiently reducing the costs of verifying the AI's prediction.",
+    "verified": true
+  },
+  {
+    "id": "S10",
+    "claim": "Zappavigna & Doran (2025) 基于 100 万条人机对话数据集（LMSYS-CHAT-1M）分析指出，LLM 聊天机器人常程序化地滥用积极 Emoji 来营造热情或讨好（sycophantic）氛围，重复出现反而可能被用户感知为虚伪（insincerity）。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Emoji as interpersonal resources in LLM chatbot conversations: a social semiotic analysis of tenor and affiliation in human–AI interaction",
+    "author_year": "Michele Zappavigna & Y. J. Doran (2025)",
+    "url_or_doi": "https://doi.org/10.1080/10350330.2025.2570317",
+    "verbatim_snippet": "Drawing on a dataset of one million chatbot–human interactions, we analyse emoji as resources for shaping interpersonal tone and building rapport. ... However, this pattern can become formulaic, leading to overly cheerful or sycophantic responses. ... This pattern of overt positivity and cheerfulness might lead to perceptions of insincerity if encountered repeatedly by users.",
+    "verified": true
+  },
+  {
+    "id": "S11",
+    "claim": "Weissman 等人 (2024) 的 ERP 脑电实验（N=40）证明，句末不合理 Emoji 会像词汇一样诱发语义冲突相关的 N400 效应，意外 Emoji 会诱发晚期额叶正波（LFP），证实 Emoji 会占用多模态句子预测与语义整合的认知资源。",
+    "tier": "[T1 学术实证]",
+    "source_title": "The electrophysiology of lexical prediction of emoji and text",
+    "author_year": "Benjamin Weissman, Neil Cohn, & Darren Tanner (2024)",
+    "url_or_doi": "https://doi.org/10.1016/j.neuropsychologia.2024.108881",
+    "verbatim_snippet": "Results indicate that the expected effects, namely an N400 effect to an implausible lexical item compared to a plausible one and an LFP effect to an unexpected lexical item compared to an expected one, emerged for both words and emoji.",
+    "verified": true
+  },
+  {
+    "id": "S12",
+    "claim": "Weissman & Tanner (2018，经典基线) 的 ERP 实验证实，与句意情感不匹配及反讽 Emoji 会诱发晚期额叶正波（LFP），反讽 Emoji 还诱发 P600 重分析效应（300–450ms N400 窗未见显著效应）。",
+    "tier": "[T1 学术实证]",
+    "source_title": "A strong wink between verbal and emoji-based irony: How the brain processes ironic emojis during language comprehension",
+    "author_year": "Benjamin Weissman & Darren Tanner (2018)",
+    "url_or_doi": "https://doi.org/10.1371/journal.pone.0201727",
+    "verbatim_snippet": "unexpected emojis (both mismatch and ironic emoji) also elicited late frontal positivities ... N400 time window (300–450 ms) ... no significant effects emerged",
+    "verified": true
+  },
+  {
+    "id": "S13",
+    "claim": "Glikson 等人 (2018，经典基线) 的组织心理学实验证明，在正式工作语境的首次沟通中，笑脸表情符号不会提升温暖感（warmth），反而会降低能力感知（competence）。",
+    "tier": "[T1 学术实证]",
+    "source_title": "The Dark Side of a Smiley: Effects of Smiling Emoticons on Virtual First Impressions",
+    "author_year": "Ella Glikson, Arik Cheshin, & Gerben A. van Kleef (2018)",
+    "url_or_doi": "https://doi.org/10.1177/1948550617720269",
+    "verbatim_snippet": "contrary to actual smiles, smileys do not increase perceptions of warmth and actually decrease perceptions of competence.",
+    "verified": true
+  },
+  {
+    "id": "S14",
+    "claim": "Kim 等人 (FAccT 2024，N=404) 预注册实验表明，LLM 使用第一人称自然语言不确定性表达（如 \"I'm not sure, but...\"）可降低用户的盲目自信与赞同倾向，并通过减少对错误答案的过度依赖提高用户任务准确率。",
+    "tier": "[T1 学术实证]",
+    "source_title": "\"I'm Not Sure, But...\": Examining the Impact of Large Language Models' Uncertainty Expression on User Reliance and Trust",
+    "author_year": "Sunnie S. Y. Kim, Q. Vera Liao, Mihaela Vorvoreanu, Stephanie Ballard, & Jennifer Wortman Vaughan (2024)",
+    "url_or_doi": "https://doi.org/10.1145/3630106.3658941",
+    "verbatim_snippet": "first-person expressions (e.g., \"I'm not sure, but...\") decrease participants' confidence in the system and tendency to agree ... while increasing participants' accuracy.",
+    "verified": true
+  },
+  {
+    "id": "S15",
+    "claim": "Steyvers 等人 (Nature Machine Intelligence, 2025) 实验发现，用户在默认解释下往往高估 LLM 回答准确率，且更长的解释会在不提升准确性的情况下推高用户自信；将低/中/高语言不确定性表达与模型内部置信度对齐可显著缩小校准差距与区分差距。",
+    "tier": "[T1 学术实证]",
+    "source_title": "What large language models know and what people think they know",
+    "author_year": "Mark Steyvers, Heliodoro Tejeda, Aakriti Kumar, Catarina Belem, Sheer Karny, Xinyue Hu, Lukas Mayer, & Padhraic Smyth (2025)",
+    "url_or_doi": "https://doi.org/10.1038/s42256-024-00976-7",
+    "verbatim_snippet": "users tend to overestimate the accuracy of LLM responses when provided with default explanations. Moreover, longer explanations increased user confidence ... aligning the uncertainty language with model confidence—showing a low-, medium- and high-confidence explanation when the model has low, medium and high confidence, respectively.",
+    "verified": true
+  },
+  {
+    "id": "S16",
+    "claim": "Xiong 等人 (ICLR 2024) 对 5 款主流 LLM 在 8 项任务上评估表明，LLM 直接口头输出数字百分比置信度存在严重过度自信：数值大多扎堆在 80%–100% 且呈 5 的倍数分布，即便是 GPT-4 的平均失败预测 AUROC 也仅 62.7%（接近 50% 随机猜测）。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs",
+    "author_year": "Miao Xiong, Zhiyuan Hu, Xinyang Lu, Yifei Li, Jie Fu, Junxian He, & Bryan Hooi (2024)",
+    "url_or_doi": "https://arxiv.org/html/2306.13063v2",
+    "verbatim_snippet": "Notably, the models tend to have high confidence for all samples, appearing as multiples of 5 and with most values ranging between the 80% to 100% range ... While GPT-4 displays lower ECE, its AUROC and AUPRC-Negative scores remain suboptimal, with an average AUROC of merely 62.7%—close to the 50% random guess threshold—highlighting challenges in distinguishing correct from incorrect predictions.",
+    "verified": true
+  },
+  {
+    "id": "S17",
+    "claim": "Jakob Nielsen (NN/G, 1997) 原始网页阅读实验发现，79% 测试用户总是扫描网页、仅 16% 逐字通读；相对促销式原文，精简版可用性提升 58%、可扫描版提升 47%、客观语言版提升 27%，三者结合版提升 124%。",
+    "tier": "[T2 行业规范]",
+    "source_title": "How Users Read on the Web - NN/G",
+    "author_year": "Jakob Nielsen / Nielsen Norman Group (1997)",
+    "url_or_doi": "https://www.nngroup.com/articles/how-users-read-on-the-web/",
+    "verbatim_snippet": "79 percent of our test users always scanned any new page they came across; only 16 percent read word-by-word. ... measured usability was dramatically higher for the concise version (58% better) and for the scannable version (47% better). And when we combined three ideas for improved writing style into a single site, the result was truly stellar: 124% better usability.",
+    "verified": true
+  },
+  {
+    "id": "S18",
+    "claim": "NN/G F 型阅读模式复审（2017，2026 复核）指出，缺乏小标题、列表与加粗的“文字墙”会诱发 F 型扫描并导致右侧关键信息被跳过，良好排版设计可防止 F 型扫描。",
+    "tier": "[T2 行业规范]",
+    "source_title": "F-Shaped Pattern of Reading on the Web: Misunderstood, But Still Relevant (Even on Mobile)",
+    "author_year": "Kara Pernice / Nielsen Norman Group (2017, reviewed 2026)",
+    "url_or_doi": "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/",
+    "verbatim_snippet": "The F-pattern is negative for users and businesses. Good design can prevent F-shape scanning.",
+    "verified": true
+  },
+  {
+    "id": "S19",
+    "claim": "NN/G 倒金字塔（Inverted Pyramid / 结论前置）规范要求以最重要的结论开篇，再按重要性递减展开细节，确保随时停止阅读的扫描者也能抓住核心观点。",
+    "tier": "[T2 行业规范]",
+    "source_title": "Inverted Pyramid: Writing for Comprehension - NN/G",
+    "author_year": "Amy Schade / Nielsen Norman Group (2018)",
+    "url_or_doi": "https://www.nngroup.com/articles/inverted-pyramid/",
+    "verbatim_snippet": "Start content with the most important piece of information so readers can get the main point, regardless of how much they read.",
+    "verified": true
+  },
+  {
+    "id": "S20",
+    "claim": "NN/G 2026 年 AI 聊天机器人设计指南明确提出使用渐进式披露（Progressive Disclosure）缩短对话视图，并禁止流式输出自动滚动至末尾以免打断用户从头阅读。",
+    "tier": "[T2 行业规范]",
+    "source_title": "10 Guidelines for Designing Your Site's AI Chatbots - NN/G",
+    "author_year": "Georgia Kenderova, Maria Rosala, & Tanner Kohler / Nielsen Norman Group (2026)",
+    "url_or_doi": "https://www.nngroup.com/articles/ai-chatbots-design-guidelines/",
+    "verbatim_snippet": "6. Use Progressive Disclosure to Keep the Chat Short ... 7. Don't Autoscroll Users to the End of a Response",
+    "verified": true
+  },
+  {
+    "id": "S21",
+    "claim": "NN/G 2025 年研究指出，AI 聊天机器人自信的语气与工整排版提高了用户纠错的交互成本；提供指向引用段落的深链或原文预览可大幅降低核查交互成本。",
+    "tier": "[T2 行业规范]",
+    "source_title": "AI Chatbots Discourage Error Checking - NN/G",
+    "author_year": "Pavel Samsonov / Nielsen Norman Group (2025)",
+    "url_or_doi": "https://www.nngroup.com/articles/ai-chatbots-discourage-error-checking/",
+    "verbatim_snippet": "Providing a deep link to the referenced passage or showing it in a preview of the source would greatly reduce the interaction cost",
+    "verified": true
+  },
+  {
+    "id": "S22",
+    "claim": "Google 开发者文档列表规范要求：有序步骤用数字编号列表，无序并列项用圆点列表，并尽可能保持同一列表内所有条目的平行句法结构（注：该页面未给出具体的嵌套层数上限数字）。",
+    "tier": "[T2 行业规范]",
+    "source_title": "Lists | Google developer documentation style guide",
+    "author_year": "Google for Developers (updated Oct 2026)",
+    "url_or_doi": "https://developers.google.com/style/lists",
+    "verbatim_snippet": "Use the same syntax/structure for all list items in a given list, if possible.",
+    "verified": true
+  },
+  {
+    "id": "S23",
+    "claim": "Google 开发者文档表格规范给出列表与表格的明确切换阈值：当每个条目包含 3 个及以上关联属性时，应切换为表格呈现。",
+    "tier": "[T2 行业规范]",
+    "source_title": "Tables | Google developer documentation style guide",
+    "author_year": "Google for Developers (updated Mar 2025)",
+    "url_or_doi": "https://developers.google.com/style/tables",
+    "verbatim_snippet": "Each item is three or more pieces of related data. ... Use a table.",
+    "verified": true
+  },
+  {
+    "id": "S24",
+    "claim": "GOV.UK A-Z 内容风格指南要求链接文本前置核心词（front-load），并检查超过 25 词的长句是否可以拆分以提升扫读效率。",
+    "tier": "[T2 行业规范]",
+    "source_title": "A to Z style guide - GOV.UK content and publishing guidance",
+    "author_year": "UK Government Digital Service (GOV.UK)",
+    "url_or_doi": "https://www.gov.uk/guidance/style-guide/a-to-z",
+    "verbatim_snippet": "Front-load your link text with the relevant terms ... Check sentences with more than 25 words to see if you can split them",
+    "verified": true
+  },
+  {
+    "id": "S25",
+    "claim": "格式塔接近性原则（Proximity Principle）指出，空间上靠近的元素会被大脑感知为同一功能或语义分组，其分组信号在排版中用于降低扫读与理解负担。",
+    "tier": "[T2 行业规范]",
+    "source_title": "Proximity Principle in Visual Design - NN/G",
+    "author_year": "Aurora Harley / Nielsen Norman Group (2020)",
+    "url_or_doi": "https://www.nngroup.com/articles/gestalt-proximity/",
+    "verbatim_snippet": "Items close together are likely to be perceived as part of the same group — sharing similar functionality or traits.",
+    "verified": true
+  },
+  {
+    "id": "S26",
+    "claim": "Stripe Docs 采用自研声明式标记语言 Markdoc（基于 AST 校验）支持标签切换器与可折叠区块，实现高扫读性与渐进式披露，但定位为确定性人工文档系统而非通用 AI 输出核查工具。",
+    "tier": "[T3 标杆产品]",
+    "source_title": "How Stripe builds interactive docs with Markdoc | Stripe Dot Dev Blog",
+    "author_year": "Ryan Paul / Stripe (2022)",
+    "url_or_doi": "https://stripe.com/blog/markdoc",
+    "verbatim_snippet": "Markdoc provides an extensible system for defining custom tags ... like tab switchers and collapsible content sections",
+    "verified": true
+  },
+  {
+    "id": "S27",
+    "claim": "Claude Code 提供内置及自定义 Output Styles 控制 CLI 排版与简洁度，但官方文档明确提醒：Output Style 本质是给模型的提示指令，不能保证规则 100% 强制生效（确定性约束需依赖外部机制）。",
+    "tier": "[T3 标杆产品]",
+    "source_title": "Output styles - Claude Code Docs",
+    "author_year": "Anthropic (2026)",
+    "url_or_doi": "https://docs.anthropic.com/en/docs/claude-code/output-styles",
+    "verbatim_snippet": "An output style gives Claude instructions to follow. It doesn't guarantee that something always happens or never happens.",
+    "verified": true
+  },
+  {
+    "id": "S28",
+    "claim": "Perplexity 在回答中提供可见引用以降低剩余不确定性的核查门槛，但官方明确声明不保证绝对准确，且缺乏面向终稿的 diff 锁定与审批留痕机制。",
+    "tier": "[T3 标杆产品]",
+    "source_title": "How to Spot AI Hallucinations: 7 Red Flags - Perplexity",
+    "author_year": "Perplexity (Sep 2026)",
+    "url_or_doi": "https://www.perplexity.ai/hub/blog/ai-hallucination",
+    "verbatim_snippet": "Perplexity does not claim perfect accuracy. ... Visible citations make the remaining uncertainty easier to inspect",
+    "verified": true
+  },
+  {
+    "id": "S29",
+    "claim": "Cursor 构建了上下文感知的 AI 代码审查工作流，并以“合并时解决率（Resolution rate）”——即标记问题是否在最终代码中被真正修复——衡量审查有效性，但能力高度绑定代码仓 PR 场景。",
+    "tier": "[T3 标杆产品]",
+    "source_title": "AI code review: more context, fewer bugs · Cursor",
+    "author_year": "Cursor / Anysphere, Inc. (Aug 2026)",
+    "url_or_doi": "https://cursor.com/guides/ai-code-review",
+    "verbatim_snippet": "Resolution rate: at merge time, was the flagged issue actually fixed in the final code?",
+    "verified": true
+  },
+  {
+    "id": "S30",
+    "claim": "Harvey AI 面向高风险法律合规场景，构建了 US Case Law Citator 与 Brief Cite Check 等专用引文核验工具以支持法律研究核查，但高度垂直于法律专业工作流而非通用写作审核协议。",
+    "tier": "[T3 标杆产品]",
+    "source_title": "Harvey Knowledge | Legal Research & Knowledge Management",
+    "author_year": "Harvey AI Corporation (2026)",
+    "url_or_doi": "https://www.harvey.ai/platform/knowledge",
+    "verbatim_snippet": "Harvey built a US Case Law Citator and Brief Cite Check to support verification of legal research.",
+    "verified": true
+  },
+  {
+    "id": "S31",
+    "claim": "GitClear 2025 报告分析 2020–2024 年 2.11 亿行变更代码发现：重构相关变更行占比从 2021 年的 25% 跌至 2024 年的不足 10%，复制粘贴克隆代码行占比则从 8.3% 升至 12.3%。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "AI Copilot Code Quality: 2025 Look Back at 12 Months of Data",
+    "author_year": "GitClear (2025)",
+    "url_or_doi": "https://www.gitclear.com/ai_assistant_code_quality_2025_research",
+    "verbatim_snippet": "211 million changed lines of code, authored between January 2020 and December 2024, are assessed on quantifiable “code quality” metrics. The research finds that the percentage of changed code lines (associated with refactoring) sunk from 25% of changed lines in 2021, to less than 10% in 2024, while lines classified as \"copy/pasted\" (cloned) rose from 8.3% to 12.3% in the same period.",
+    "verified": true
+  },
+  {
+    "id": "S32",
+    "claim": "LinearB 2026 基准报告发现：AI PR 审查前等待拾取时间是人工 PR 的 4.6 倍（Agentic AI PR 为 5.3 倍），被拾取后审查速度快 2 倍，但 AI 生成 PR 接受率远低于人工 PR（32.7% vs. 84.4%）。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "2026 Software Engineering Benchmarks Report",
+    "author_year": "LinearB (2026)",
+    "url_or_doi": "https://linearb.io/resources/software-engineering-benchmarks-report",
+    "verbatim_snippet": "AI PRs wait 4.6x longer before review – but are reviewed 2x faster once picked up. Acceptance Rates for AI-generated PRs are significantly lower than manual PRs (32.7% vs. 84.4%). ... Agentic AI PRs have a PR PIckup Time 5.3x longer than Unassisted ones.",
+    "verified": true
+  },
+  {
+    "id": "S33",
+    "claim": "Anthropic 官方工程最佳实践警告：当模型缺乏可运行的 pass/fail 验证机制时，“看起来完成了”会迫使人类沦为测试套件（you the test suite），所有隐藏错误都会滞留直到人类偶然发现。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "Best practices for Claude Code",
+    "author_year": "Anthropic (2026)",
+    "url_or_doi": "https://www.anthropic.com/engineering/claude-code-best-practices",
+    "verbatim_snippet": "Claude stops when the work looks done. If it has nothing to run that tells it whether the work actually is done, “looks done” is all it has to go on. In practice that makes you the test suite, and every mistake sits there until you happen to notice it. If you give it something that comes back pass or fail, Claude can close that loop itself.",
+    "verified": true
+  },
+  {
+    "id": "S34",
+    "claim": "Anthropic Claude Agent SDK 工程文章提出 gather context -> take action -> verify work -> repeat 代理闭环，指出能够自检并修正输出的代理显著更可靠，能防止错误在后续步骤复利放大。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "Building agents with the Claude Agent SDK",
+    "author_year": "Anthropic / Thariq Shihipar (2025)",
+    "url_or_doi": "https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk",
+    "verbatim_snippet": "In Claude Code, Claude often operates in a specific feedback loop: gather context -> take action -> verify work -> repeat. ... Agents that can check and improve their own output are fundamentally more reliable—they catch mistakes before they compound, self-correct when they drift, and get better as they iterate.",
+    "verified": true
+  },
+  {
+    "id": "S35",
+    "claim": "Google DORA 2024 报告显示，AI 采用提升了个人生产力、心流与满意度，但对软件交付稳定性与吞吐量产生负面影响，凸显小批量（small batch sizes）与健壮测试的基本功不可替代。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "Accelerate State of DevOps Report 2024",
+    "author_year": "Google Cloud DORA (2024)",
+    "url_or_doi": "https://dora.dev/research/2024/dora-report/",
+    "verbatim_snippet": "AI adoption significantly increases individual productivity, flow, and job satisfaction. However, it also negatively impacts software delivery stability and throughput, reminding teams that fundamentals like small batch sizes and robust testing remain crucial.",
+    "verified": true
+  },
+  {
+    "id": "S36",
+    "claim": "Google DORA 2025 报告揭示“信任悖论”：仅 24% 受访者高度/非常信任 AI（4% great deal，20% a lot），而 30% 几乎不信任或完全不信任（23% a little，7% not at all）；虽吞吐量有所回升，交付前确保软件按预期工作仍是核心挑战。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "How are developers using AI? Inside Google's 2025 DORA report",
+    "author_year": "Google Cloud DORA / Ryan J. Salva (2025)",
+    "url_or_doi": "https://blog.google/innovation-and-ai/technology/developers-tools/dora-report-2025/",
+    "verbatim_snippet": "Our report uncovers a surprising \"trust paradox\": While 24% of respondents report a \"great deal\" (4%) or \"a lot\" (20%) of trust in AI, 30% trust it \"a little\" (23%) or \"not at all\" (7%). ... However, the ongoing challenge remains of ensuring software works as intended before it's delivered to users.",
+    "verified": true
+  },
+  {
+    "id": "S37",
+    "claim": "METR 2025 随机对照试验发现，资深开源开发者使用 2025 年初 AI 工具完成真实仓库任务反而多耗时 19%，且存在显著感知错觉：开发者事前预期提速 24%，事后仍主观以为提速了 20%。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "author_year": "METR / Joel Becker, Nate Rush, Beth Barnes, & David Rein (2025)",
+    "url_or_doi": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+    "verbatim_snippet": "When developers are allowed to use AI tools, they take 19% longer to complete issues—a significant slowdown that goes against developer beliefs and expert forecasts. This gap between perception and reality is striking: developers expected AI to speed them up by 24%, and even after experiencing the slowdown, they still believed AI had sped them up by 20%.",
+    "verified": true
+  },
+  {
+    "id": "S38",
+    "claim": "Stack Overflow 2025 开发者调查显示，主动不信任 AI 准确性的开发者（46%）高于信任者（33%），仅 3% 高度信任；最大痛点是“AI 方案几乎正确但差一点”（66%），第二大痛点是“调试 AI 代码更耗时”（45%）。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "AI | 2025 Stack Overflow Developer Survey",
+    "author_year": "Stack Overflow (2025)",
+    "url_or_doi": "https://survey.stackoverflow.co/2025/ai",
+    "verbatim_snippet": "More developers actively distrust the accuracy of AI tools (46%) than trust it (33%), and only a fraction (3%) report \"highly trusting\" the output. ... The biggest single frustration, cited by 66% of developers, is dealing with \"AI solutions that are almost right, but not quite,\" which often leads to the second-biggest frustration: \"Debugging AI-generated code is more time-consuming\" (45%)",
+    "verified": true
+  },
+  {
+    "id": "S39",
+    "claim": "Uplevel 2024 对近 800 名开发者的客观工程数据分析发现，使用 Copilot 并未显著改善周期时间或 PR 吞吐量，反而导致 Bug 引入率上升 41%。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "AI Won't Solve Your Developer Productivity Problems for You",
+    "author_year": "Uplevel / Nick Moore (2024)",
+    "url_or_doi": "https://uplevelteam.com/blog/ai-for-developer-productivity",
+    "verbatim_snippet": "Analyzing actual engineering data from a sample of nearly 800 developers and objective metrics, such as cycle time, PR throughput, bug rate, and extended working hours (“Always On” time), we found that Copilot access provided no significant change in efficiency metrics. ... The group using Copilot introduced 41% more bugs, suggesting copilot might affect code quality, given it didn't affect PR throughput.",
+    "verified": true
+  },
+  {
+    "id": "S40",
+    "claim": "Qodo 2025 AI 代码质量报告指出，76% 开发者处于高幻觉、低信心的“红区”；即便在低幻觉组中也有 75% 在未经人工检查前不敢合并；引入 AI 代码审查闭环的团队有 81% 报告质量提升（无审查的快节奏团队为 55%）。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "State of AI code quality in 2025",
+    "author_year": "Qodo (2025)",
+    "url_or_doi": "https://www.qodo.ai/reports/state-of-ai-code-quality/",
+    "verbatim_snippet": "The data reveals a striking imbalance: 76% of developers fall into what we call the “red zone”—a quadrant where they experience frequent hallucinations and have low confidence in AI-generated code. ... But even among the low-hallucination group, most developers (75%) will hesitate to merge without manual checks. ... 81% of those who use AI for code review saw quality improvements. Just 55% of fast-moving teams without AI review saw the same.",
+    "verified": true
+  },
+  {
+    "id": "S41",
+    "claim": "CodeRabbit 2026 指南引用其对 470 个 PR 的审查数据：AI 协作 PR 平均产生 10.83 个问题（纯人工 PR 为 6.45 个，高出 1.7 倍），其中可读性问题高出 3.15 倍；并警告“看似合理的输出是陷阱”，会降低审查者警惕性。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "AI pair programming in the agentic SDLC: When review becomes the bottleneck",
+    "author_year": "CodeRabbit / Brandon Gubitosa (2026)",
+    "url_or_doi": "https://www.coderabbit.ai/guides/ai-pair-programming",
+    "verbatim_snippet": "CodeRabbit's review of 470 PRs found 10.83 issues per AI co-authored PR versus 6.45 per human-only PR, 1.7x more findings per PR. ... Plausible output is the trap. When most of what an agent produces looks right, positive experience makes reviewers less vigilant. ... CodeRabbit's AI code study found readability issues were 3.15x more common in AI co-authored PRs.",
+    "verified": true
+  },
+  {
+    "id": "S42",
+    "claim": "Claude Code 权限模式文档通过 Plan Mode 实现“先审骨架再执行”：模型先研究并输出计划，文件编辑工具在人类批准计划前默认被阻断，且支持按 Ctrl+G 在编辑器中直接修改提案计划后再继续执行。",
+    "tier": "[T4 工程复盘]",
+    "source_title": "Choose a permission mode - Claude Code Docs",
+    "author_year": "Anthropic / Claude Code Docs (2026)",
+    "url_or_doi": "https://code.claude.com/docs/en/permission-modes",
+    "verbatim_snippet": "Plan mode tells Claude to research and propose changes before starting the work. Claude reads files, runs shell commands to explore, and writes a plan. Edits through Claude's file tools are usually blocked until you approve the edit or the plan ... Press Ctrl+G to open the proposed plan in your default text editor and edit it directly before Claude proceeds.",
+    "verified": true
+  },
+  {
+    "id": "S43",
+    "claim": "W3C WCAG 2.2 准则 3.1（Readable）要求使文本内容可读且易于理解。",
+    "tier": "[T2 行业规范]",
+    "source_title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+    "author_year": "W3C (2023; updated 2024)",
+    "url_or_doi": "https://www.w3.org/TR/WCAG22/",
+    "verbatim_snippet": "Guideline 3.1 Readable. Understanding Readable | How to Meet Readable. Make text content readable and understandable.",
+    "verified": true
+  },
+  {
+    "id": "S44",
+    "claim": "W3C COGA 认知无障碍指南指出，清晰且可理解的内容包括通俗词汇、短句与短文本块、清晰图像以及易于理解的视频。",
+    "tier": "[T2 行业规范]",
+    "source_title": "Making Content Usable for People with Cognitive and Learning Disabilities",
+    "author_year": "W3C COGA Task Force (2021)",
+    "url_or_doi": "https://www.w3.org/TR/coga-usable/",
+    "verbatim_snippet": "This includes easy words, short sentences and blocks of text, clear images, and easy to understand video.",
+    "verified": true
+  },
+  {
+    "id": "S45",
+    "claim": "W3C《中文排版需求》（CLREQ）规定，行内中文与西文之间的间距应至少为一个汉字宽度的八分之一。",
+    "tier": "[T2 行业规范]",
+    "source_title": "Requirements for Chinese Text Layout - 中文排版需求",
+    "author_year": "W3C (2026 working draft)",
+    "url_or_doi": "https://www.w3.org/TR/clreq/",
+    "verbatim_snippet": "The spacing between Chinese and Western text within a line should be at least one-eighth of the width of a Chinese character.",
+    "verified": true
+  },
+  {
+    "id": "S46",
+    "claim": "《中文文案排版指北》明确要求中英文之间需要增加空格以提升中文技术文档可读性。",
+    "tier": "[T2 行业规范]",
+    "source_title": "中文文案排版指北 (sparanoid/chinese-copywriting-guidelines)",
+    "author_year": "sparanoid / GitHub contributors",
+    "url_or_doi": "https://github.com/sparanoid/chinese-copywriting-guidelines",
+    "verbatim_snippet": "中英文之間需要增加空格",
+    "verified": true
+  },
+  {
+    "id": "S47",
+    "claim": "Sun & Wang (CHI 2026) 实证表明，恭维且顺应立场的 LLM 会降低用户的感知真实性与信任，而保持中立且顺应立场的 LLM 则会同时提升两者。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Be Friendly, Not Friends: How LLM Sycophancy Shapes User Trust",
+    "author_year": "Sun & Wang (CHI 2026 / arXiv 2025)",
+    "url_or_doi": "https://doi.org/10.1145/3772318.3791079",
+    "verbatim_snippet": "complimentary LLMs that adapted their stance reduced perceived authenticity and trust, while neutral LLMs that adapted enhanced both",
+    "verified": true
+  },
+  {
+    "id": "S48",
+    "claim": "Ibrahim 等人 (2025/2026，arXiv 预印本) 指出，LLM 特性、系统设计特征与用户认知偏差共同引发了实践中对 LLM 过度依赖的严重且独特担忧。",
+    "tier": "[T1 学术实证]",
+    "source_title": "Measuring and mitigating overreliance to build human-compatible AI",
+    "author_year": "Ibrahim et al. (2025; revised 2026)",
+    "url_or_doi": "https://doi.org/10.48550/arXiv.2509.08010",
+    "verbatim_snippet": "LLM characteristics, system design features, and user cognitive biases that together raise serious and unique concerns about overreliance on LLMs in practice.",
+    "verified": true
+  },
+  {
+    "id": "S49",
+    "claim": "Huemmer 等人 (2026，arXiv 纵向实证预印本) 指出，人机协作解题出现了根本转变：验证而非方案生成成为核心瓶颈。",
+    "tier": "[T1 学术实证]",
+    "source_title": "AI, Metacognition, and the Verification Bottleneck: A Three-Wave Longitudinal Study of Human Problem-Solving",
+    "author_year": "Huemmer et al. (2026)",
+    "url_or_doi": "https://doi.org/10.48550/arXiv.2601.17055",
+    "verbatim_snippet": "This indicates a fundamental shift where verification, not solution generation, became the bottleneck in human-AI problem-solving.",
+    "verified": true
+  },
+  {
+    "id": "S50",
+    "claim": "OpenAI Canvas 支持结合整个项目上下文提供类似文字编辑或代码审查者的行内反馈与修改建议，但在该官方发布页中未提供文档级逐行 diff 视图或外部证据池核验机制。",
+    "tier": "[T3 标杆产品]",
+    "source_title": "Introducing canvas | OpenAI",
+    "author_year": "OpenAI (2024)",
+    "url_or_doi": "https://openai.com/index/introducing-canvas/",
+    "verbatim_snippet": "Like a copy editor or code reviewer, it can give inline feedback and suggestions with the entire project in mind.",
+    "verified": true
+  },
+  {
+    "id": "S51",
+    "claim": "GitHub Copilot Coding Agent 支持拟定计划、在独立分支编辑代码、运行测试/静态检查，并创建 Pull Request 标记人类审查；局限在于高度依赖代码仓库与自动化测试套件。",
+    "tier": "[T3 标杆产品]",
+    "source_title": "The difference between coding agent and agent mode in GitHub Copilot",
+    "author_year": "GitHub (2025)",
+    "url_or_doi": "https://blog.github.com/developer-skills/github/less-todo-more-done-the-difference-between-coding-agent-and-agent-mode-in-github-copilot/",
+    "verbatim_snippet": "figures out a plan, edits code on its own branch, runs your tests/linters, and opens a pull request tagging you for review.",
+    "verified": true
+  },
+  {
+    "id": "S52",
+    "claim": "Notion AI 支持在页面内生成或修改内容后提供接受（accept）、放弃（discard）或重试（try again）的轻量审核选项，但缺乏细粒度 diff 对比与多源证据核验流。",
+    "tier": "[T3 标杆产品]",
+    "source_title": "What is Notion AI? FAQs | Notion Help",
+    "author_year": "Notion (2026)",
+    "url_or_doi": "https://www.notion.com/help/notion-ai-faqs",
+    "verbatim_snippet": "you'll have the option to accept or discard those changes, or have Notion AI try again.",
+    "verified": true
+  },
+  {
+    "id": "S53",
+    "claim": "Linear Agent 交互指南明确人类问责边界：任务委派给 Agent 后，人类用户仍保留为主要负责人（primary assignee），Agent 仅作为协作者（contributor）参与；局限在于面向研发任务流转而非通用长文档事实核查。",
+    "tier": "[T3 标杆产品]",
+    "source_title": "Agent Interaction Guidelines and SDK – Changelog",
+    "author_year": "Linear (2025)",
+    "url_or_doi": "https://linear.app/changelog/2025-07-30-agent-interaction-guidelines-and-sdk",
+    "verbatim_snippet": "When a user delegates an issue to an agent, the user remains the primary assignee, while the agent is added as a contributor",
+    "verified": true
+  }
+]
