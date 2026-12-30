@@ -10,6 +10,7 @@
 
 | 方向 | 可查看的内容 | 当前进度 |
 |---|---|---|
+| 指令检查 | [提示词规则检查](mods/prompt-lint/) | 离线 CLI，可恢复和回滚 |
 | 需求分析 | [输入网关](layer1-input-gateway/) | RC2，有离线示例 |
 | 信息收集 | [执行协议](applications/information-gathering.md) | 可复制的工作流程 |
 | 提示词版本管理 | [版本控制与回归评测](prompt-versioning/) | 研究与设计 |

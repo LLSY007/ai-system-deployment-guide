@@ -4,6 +4,10 @@
 
 > **Personal FDE Playbook** — Go from chatting with AI to deploying a system that handles real tasks.
 
+## Local tools
+
+[Prompt lint](mods/prompt-lint/) checks a JSON instruction for persona, incentive and override patterns. Run its [test](mods/prompt-lint/tests/check.py) with Python 3.10+ and jsonschema 4.18–4.x. A match requires human review. Use the [assembly](assemblies/task-intake.json) to combine it with the gateway.
+
 ## Start with a real task
 
 [Module map (Chinese)](MODULES.md) · [Research](layer1-input-gateway/docs/SYSTEM_CONSTITUTION_v3.2-rc2.md) · [Human guide](layer1-input-gateway/docs/HUMAN_GUIDE.md) · [Offline gateway ZIP](applications/gateway.zip)

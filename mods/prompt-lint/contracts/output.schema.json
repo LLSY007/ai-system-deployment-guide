@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "properties": {
+    "mod": {
+      "const": "prompt-lint"
+    },
+    "version": {
+      "const": "0.1.0"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "restored_from": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "required": [
+    "mod",
+    "version",
+    "revision",
+    "restored_from",
+    "input_sha256",
+    "ok",
+    "result",
+    "errors"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "if": {
+    "properties": {
+      "ok": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "errors": {
+        "maxItems": 0
+      },
+      "result": {
+        "required": [
+          "count"
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "errors": {
+        "minItems": 1
+      }
+    }
+  }
+}

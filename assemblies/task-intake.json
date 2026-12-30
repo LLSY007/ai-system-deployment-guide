@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "host": "local agent",
+  "steps": [
+    {
+      "id": "prompt-lint",
+      "manifest": "mods/prompt-lint/mod.yaml",
+      "input": "mods/prompt-lint/contracts/input.schema.json",
+      "output": "mods/prompt-lint/contracts/output.schema.json",
+      "on_exit": {
+        "0": "verify current input digest and ok before handoff",
+        "1": "human review"
+      },
+      "default": "stop"
+    },
+    {
+      "id": "gateway",
+      "protocol": "applications/gateway-start.md",
+      "input": "original task after host approval"
+    }
+  ]
+}
