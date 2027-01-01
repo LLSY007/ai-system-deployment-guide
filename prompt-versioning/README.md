@@ -32,3 +32,7 @@ prompt-versioning/
 └── workspace/
     └── verified_cards/                  # 全量 23 张标准 12 字段 YAML 证据卡 + all_23_cards.yaml
 ```
+
+## 本地可运行候选（开发分支）
+
+[提示词快照、旧版恢复与评测回执](runtime/README.md)：Node 24 离线 CLI。只进行确定性验证；不代表提示词质量提升。Windows 实测待验证。

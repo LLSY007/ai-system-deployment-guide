@@ -1,0 +1,19 @@
+{
+  "name": "m04-p01-snapshot",
+  "version": "0.1.4",
+  "description": "M04 offline immutable prompt snapshot module",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "lib/snapshot.mjs",
+  "bin": {
+    "m04-snapshot": "bin/m04-snapshot.mjs"
+  },
+  "vendor": {
+    "yaml": {
+      "version": "2.9.1",
+      "license": "ISC",
+      "path": "vendor/yaml"
+    }
+  }
+}

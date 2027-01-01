@@ -1,0 +1,5 @@
+# Third-party notices
+The MIT license in this directory applies only to the owner-authorized project source, newly generated examples, integration documentation, and tests in this runtime. It does not relicense existing repo research text, evidence cards or third-party works.
+The complete original YAML parser v2.9.1 by Eemeli Aro is bundled unchanged in vendor/yaml. ISC license: see vendor/yaml/LICENSE. Upstream: https://github.com/eemeli/yaml ; package: https://www.npmjs.com/package/yaml/v/2.9.1 .
+The full vendored copy has no install step. VENDOR.sha256 lists exact bundled bytes. The original snapshot implementation is an independent project implementation that uses Node's built-in SHA functions (the Git blob hash format is a public algorithm described at https://git-scm.com/docs/git-hash-object, not incorporated Git source).
+M04-EVAL source code and prior result files are not included. The included adapter can read externally pinned compatible receipts; it is not an evaluation runner.

@@ -1,0 +1,59 @@
+{
+  "id": "prompt-versions",
+  "stage": "development-candidate",
+  "runtime": "Node 24",
+  "config": {
+    "network": false,
+    "model_calls": 0,
+    "database": false
+  },
+  "operations": {
+    "snapshot": {
+      "entry": "bin/m04-snapshot.mjs",
+      "input": [
+        "--input",
+        "FILE",
+        "--store",
+        "DIR"
+      ],
+      "output": "M04-P01-1.2.0 receipt",
+      "exits": {
+        "0": "saved/unchanged; warnings possible",
+        "1": "saved with errors; not releasable",
+        "2": "rejected/IO unknown; no approval"
+      }
+    },
+    "restore": {
+      "entry": "restore.mjs",
+      "input": [
+        "DIR",
+        "PROMPT_ID",
+        "SEMVER",
+        "RAW_SHA256",
+        "NEW_PATH"
+      ],
+      "output": "RESTORED_COPY; file created exclusively",
+      "limit": "synthetic byte-pinned non-error snapshot <= 1 MiB, plain x.y.z versions; verifies version ref and actual blob, not a full store audit",
+      "exits": [
+        0,
+        2
+      ]
+    },
+    "inspect_eval": {
+      "entry": "eval-receipt.mjs",
+      "input": [
+        "RECEIPT",
+        "SCORE",
+        "RECEIPT_SHA256"
+      ],
+      "output": "IMPORTED_REFERENCE counts, never semantic quality",
+      "exits": [
+        0,
+        2
+      ]
+    }
+  },
+  "host_adapter": "subprocess argv; inspect exit and JSON; no network, SDK, separate UI or secret required",
+  "release_authorized": false,
+  "version": "0.1.4"
+}
