@@ -1,0 +1,16 @@
+{
+  "name": "armada-readability-review-queue",
+  "version": "0.1.1",
+  "private": true,
+  "license": "MIT",
+  "description": "Local, non-semantic Markdown review handoff",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "test": "node --test tests/queue.test.cjs"
+  },
+  "dependencies": {
+    "markdown-it": "15.3.0"
+  }
+}

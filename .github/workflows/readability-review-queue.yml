@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2027 LLSY007 / ai-system-deployment-guide
+name: Readability Review Queue Win + Mac
+on:
+  push:
+    branches: ['feat/review-queue-v0.1.1']
+    paths: ['output-readability-protocol/review-queue/**', '.github/workflows/readability-review-queue.yml']
+  pull_request:
+    branches: ['feat/review-queue-v0.1.1', 'main']
+    paths: ['output-readability-protocol/review-queue/**', '.github/workflows/readability-review-queue.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'LLSY007/ai-system-deployment-guide' && github.event.repository.private == false && (github.event_name == 'push' || github.head_ref == 'feat/review-queue-v0.1.1')
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    defaults:
+      run:
+        working-directory: output-readability-protocol/review-queue
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/queue.test.cjs
